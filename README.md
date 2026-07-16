@@ -1,5 +1,7 @@
 # Softcore
 
+This is an upgraded Softcore release for SPT 3.11, based on Khaker's Softcore, with some personal balance adjustments.
+
 Single-player Tarkov rebalance focused on economy and crafting — survival / RPG pacing instead of flea meta rush.
 
 **Requires SPT 3.11.** Softcore **3.3.0**.

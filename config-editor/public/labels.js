@@ -45,6 +45,7 @@ window.SOFTCORE_LABELS = {
 		enabled: "Enabled",
 		debug: "Debug Mode",
 		biggerContainers: "Bigger Secure Containers",
+		smallerWaistPouch: "Smaller Waist Pouch",
 		collectorQuestRedone: "Collector Quest Redone",
 		progressiveStash: "Progressive Stash",
 		biggerStash: "Bigger Stash",

@@ -10,8 +10,10 @@
 			// Collector quest is startable just at level 10. No longer you need all other quests done, only items. BUT, don't think it's going to be easy, there is an additional end-game grind ending condition waiting for you. Should be much more fun then vanilla 'grind to level 55, duh'.
 			collectorQuestRedone: true,
 		},
-		// Waist Pouch is 2x4, Alpha is now 3x3 (like EoD), Beta 3x4, Epsilon 3x5, Gamma 4x5, Kappa 5x5
-		biggerContainers: true,
+		// Waist pouch / Alpha–Kappa sizes when biggerContainers is on. See smallerWaistPouch for Waist pouch variants.
+		biggerContainers: false,
+		// Smaller starting Waist pouch: 2x1 (2) without biggerContainers, or 3x2 (6) with biggerContainers. Off = vanilla 2x2 / Softcore 4x2.
+		smallerWaistPouch: true,
 	},
 	hideoutOptions: {
 		enabled: true, // Enable/disable all Softcore hideout changes (stash, crafts, bitcoin, scav case, fuel, etc.).
@@ -42,7 +44,7 @@
 		},
 		fasterCraftingTime: {
 			enabled: true, // Enable/disable faster hideout crafting (most recipes; bitcoin/moonshine/water handled separately below).
-			baseCraftingTimeMultiplier: 100, // Divides production time for most hideout recipes by this value (bitcoin/moonshine/purified water excluded).
+			baseCraftingTimeMultiplier: 50, // Divides production time for most hideout recipes by this value (bitcoin/moonshine/purified water excluded).
 			hideoutSkillExpFix: {
 				enabled: true, // Enable/disable Hideout Management exp fix for short crafts.
 				// Experimental experience per crafting time fix for Hideout Management skill.
@@ -67,7 +69,7 @@
 		},
 		fuelConsumption: {
 			enabled: true, // Enable/disable higher hideout fuel consumption (balance for faster crafts/construction).
-			fuelConsumptionMultiplier: 10, // Multiplies hideout fuel consumption by this value (10 = 10x more fuel used).
+			fuelConsumptionMultiplier: 20, // Multiplies hideout fuel consumption by this value (20 = 20x more fuel used).
 		},
 		scavCaseOptions: {
 			enabled: true, // Enable/disable Softcore scav case changes (better rewards, speed, and rebalance).
@@ -169,22 +171,22 @@
 	insuranceChanges: {
 		enabled: true, // Enable/disable Softcore insurance rebalance (Prapor vs Therapist roles, storage time, attachment keep chance).
 		praporInsuranceChanges: {
-			enabled: true, // Enable/disable Softcore insurance settings for Prapor (reliable, more expensive).
-			returnChance: 80, // Percent chance insured items are returned by Prapor.
+			enabled: true, // Enable/disable Softcore insurance settings for Prapor (cheaper, lower return chance).
+			returnChance: 60, // Percent chance insured items are returned by Prapor.
 			returnTime: {
 				min: 0, // Minimum hours before Prapor returns insured items (0 = immediate).
 				max: 0, // Maximum hours before Prapor returns insured items (0 = immediate).
 			},
-			insuranceCostPercentage: 25, // Insurance price coefficient for Prapor (percent of item value).
+			insuranceCostPercentage: 5, // Insurance price coefficient for Prapor (percent of item value).
 		},
 		therapistInsuranceChanges: {
-			enabled: true, // Enable/disable Softcore insurance settings for Therapist (cheaper, lower return chance).
-			returnChance: 60, // Percent chance insured items are returned by Therapist.
+			enabled: true, // Enable/disable Softcore insurance settings for Therapist (reliable, more expensive).
+			returnChance: 80, // Percent chance insured items are returned by Therapist.
 			returnTime: {
 				min: 0, // Minimum hours before Therapist returns insured items (0 = immediate).
 				max: 0, // Maximum hours before Therapist returns insured items (0 = immediate).
 			},
-			insuranceCostPercentage: 5, // Insurance price coefficient for Therapist (percent of item value).
+			insuranceCostPercentage: 25, // Insurance price coefficient for Therapist (percent of item value).
 		},
 	},
 	otherTweaks: {
@@ -208,7 +210,7 @@
 		// Reshala always has his Golden TT.
 		reshalaAlwaysHasGoldenTT: true,
 		biggerAmmoStacks: {
-			enabled: true, // Enable/disable larger ammo stack sizes.
+			enabled: false, // Enable/disable larger ammo stack sizes.
 			stackMultiplier: 10, // Multiplies ammo StackMaxSize by this value.
 			// Fix for the bosses spawning with a hidden container full of huge ammo stacks and being overweighted. This is a janky fix to divide ammo weght by stack multiplier.
 			botAmmoStackFix: true,

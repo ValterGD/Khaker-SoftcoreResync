@@ -50,7 +50,10 @@ export class SecureContainerOptionsChanger {
 
 		try {
 			if (config.biggerContainers) {
-				this.doBiggerContainers();
+				this.doBiggerContainers(config.smallerWaistPouch);
+			} else if (config.smallerWaistPouch) {
+				// Without biggerContainers, only shrink the Waist pouch (vanilla others unchanged).
+				this.modifyContainer(ItemTpl.SECURE_WAIST_POUCH, 1, 2); // 2x1 (2 slots)
 			}
 		} catch (error) {
 			this.logger.warning("SecureContainerOptions: doBiggerContainers failed gracefully. Send bug report. Continue safely.");
@@ -143,8 +146,12 @@ export class SecureContainerOptionsChanger {
 		];
 	}
 
-	private doBiggerContainers() {
-		this.modifyContainer(ItemTpl.SECURE_WAIST_POUCH, 2, 4);
+	private doBiggerContainers(smallerWaistPouch: boolean) {
+		if (smallerWaistPouch) {
+			this.modifyContainer(ItemTpl.SECURE_WAIST_POUCH, 2, 3); // 3x2 (6 slots)
+		} else {
+			this.modifyContainer(ItemTpl.SECURE_WAIST_POUCH, 2, 4); // 4x2 (8 slots)
+		}
 		this.modifyContainer(ItemTpl.SECURE_CONTAINER_ALPHA, 3, 3);
 		this.modifyContainer(ItemTpl.SECURE_CONTAINER_BETA, 3, 4);
 		this.modifyContainer(ItemTpl.SECURE_CONTAINER_EPSILON, 3, 5);

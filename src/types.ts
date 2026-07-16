@@ -18,6 +18,8 @@ export interface SecureContainerOptions {
 	enabled: boolean;
 	progressiveContainers: ProgressiveContainers;
 	biggerContainers: boolean;
+	/** When true, Waist pouch is smaller: 2x1 vanilla / 3x2 with biggerContainers. */
+	smallerWaistPouch: boolean;
 }
 
 export interface ProgressiveContainers {

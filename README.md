@@ -28,8 +28,8 @@ A new profile is recommended when enabling progressive stash / secure containers
 
 - Flea opens at level 5 (configurable)
 - Progressive / bigger secure containers
-- Insurance rebalance (defaults): Prapor ~80% return, immediate, ~25% cost; Therapist ~60% return, immediate, ~5% cost
-- Faster examine, backpack restriction removal, bigger ammo / currency stacks, skill exp buffs, and more
+- Insurance rebalance (defaults): Prapor ~60% return, immediate, ~5% cost; Therapist ~80% return, immediate, ~25% cost
+- Faster examine, backpack restriction removal, bigger currency stacks, skill exp buffs, and more
 
 Every option is toggleable in `config/config.json5`.
 

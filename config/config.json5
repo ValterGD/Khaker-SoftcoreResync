@@ -109,7 +109,7 @@
 		},
 		barterEconomy: {
 			enabled: true, // Enable/disable barter-only flea economy (buy with FiR/crafted items instead of mostly cash).
-			// Allow small, random percentage of listings to be buyable for cash. 0 is true barter-only ecomnomy (except the cheapest items like AA battery, but this is a SPT-AKI limitation), I'd say this is a preferred way to play with this mod, but it might be a little too hard sometimes. 5% seems like a fine number that makes life just a little bit easier to avoid item deadlocks. Recommendation: 0 to 15.
+			// Allow small, random percentage of listings to be buyable for cash. 0 is true barter-only economy (except the cheapest items like AA battery — SPT still generates some cash offers for very cheap items). 5% makes life a little easier to avoid item deadlocks. Recommendation: 0 to 15.
 			cashOffersPercentage: 0,
 			// ± percent of price variance between item listing and it's barter value. Bigger number - more wild and varied random trades, eg you can see a Defiblirator (that has 224k value) offered for a Lion (162k value) or a Tank Battery (330k value). This CORE feature makes the whole mod tick, that what makes it fun, random and engaging and stimulates hustling in a war broken society. You can get lucky, and get a great deal, or you might desperately need an item that is way overvalued but you only have the expensive item that it is asked for. Also more variance means it's easier to encounter an offer you have an item for and easier trades. Recomendation: 20-50
 			barterPriceVariance: 50,
@@ -152,8 +152,8 @@
 		},
 		// Rebalances costs of hideout cases to fair and resonable prices and barters. Also changes LEDX dogtag barter
 		reasonablyPricedCases: true,
-		// EXPERIMENTAL option, makes Skier use Euros for all trades, and quest rewards, mostly just for fun and diversity. Adjusts assorts and loyalty levels accordingly. Turned off by default, because needs adjusting existing profiles salesSum (you can do it manually, find TradersInfo in your %profileID%.json, and in 58330581ace78e27b8b10cee key divide salesSum by 115 without leaving the remainder), unless you start a profile with this enabled.
-		skierUsesEuros: true, // Experimental: Skier trades/rewards in euros. May need profile salesSum fix on existing characters. // Experimental: Skier trades/rewards in euros. May need profile salesSum fix on existing characters.
+		// EXPERIMENTAL: Skier uses euros for trades and quest rewards. Adjusts assorts and loyalty levels. Default on in this build; existing profiles may need salesSum adjusted (TradersInfo → 58330581ace78e27b8b10cee → divide salesSum by 115). Safer if enabled on a new profile.
+		skierUsesEuros: true,
 		biggerLimits: {
 			enabled: true, // Enable/disable higher trader buy limits.
 			multiplier: 2.0, // Multiplies trader buy limits by this value (2.0 = double the stock limit).
@@ -189,8 +189,12 @@
 	},
 	otherTweaks: {
 		enabled: true, // Enable/disable miscellaneous Softcore QoL tweaks (skills, examine, stacks, quests, etc.).
-		// Buff Vitality, Sniper, Surgery, MagDrills, WeaponTreatnent skills leveling (x10).
-		skillExpBuffs: true,
+		// Skill leveling buffs (Vitality, Sniper, Surgery, Mag Drills + Weapon Treatment repair).
+		skillExpBuffs: {
+			enabled: true, // Enable/disable Softcore skill exp buffs below.
+			skillExpMultiplier: 10, // Multiplies Vitality, Sniper, Surgery, and Mag Drills skill gain by this value.
+			weaponTreatmentMultiplier: 100, // Multiplies Weapon Treatment (repair) skill gain by this value.
+		},
 		// ZiD SP-81 26x75 signal pistol can be put in special slots and is not removed after death.
 		signalPistolInSpecialSlots: true,
 		// Reverts BSG decision to make all items examined by default

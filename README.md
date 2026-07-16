@@ -1,55 +1,53 @@
-# Experimental single player Tarkov "survival RPG vibes" rebalance focused on economy and crafting with a sprinkle of random extra features. 
+# Softcore
 
-BETA VERSION. WORK IN PROGRESS. Looking for community feedback. Use at your own risk. New profile highly recommended. 
+Single-player Tarkov rebalance focused on economy and crafting — survival / RPG pacing instead of flea meta rush.
 
-## Flea market rebalance features: 
-- "Pacifist" flea market (and Fence), only meds, barter items, food and info items can be bought.
-- Random barter ONLY economy - you can only purchase those items on the flea using FIR (or crafted) items.
-- Items you can barter with are also from food, meds, info and barter categories only. 
-- "Live" flea prices are completely removed and matched to in-game BSG handbook (Traders) data. 
-- You cannot sell items on flea anymore. 
+**Requires SPT 3.11.** Softcore **3.3.0**.
 
-This results in major change of gameplay dynamic. 
-Now Tarkov feels like a proper single player focused survival game.
-Begone "most profit per slot" mentality.
-Begone "rush to lvl 15" to run meta gear only.
+A new profile is recommended when enabling progressive stash / secure containers or experimental trader options.
 
-All items, even the cheapest, are somewhat valuable now. 
-Ever thought about looting AA batteries or Crickents? 
-Well, now you will actually look for them to trade in similar value tiers on flea. 
+## Economy & flea
 
-Barters are random and vary a lot in value. 
-This results in higly engaging simulation of a war broken society, with some wild trades included. 
-Trully immersive experience.
+- Pacifist flea (and Fence): buy meds, barter, food, and info — not combat loot meta
+- Barter-focused flea: purchase with FiR / crafted items instead of mostly cash
+- Flea prices matched to handbook / trader data (live flea snapshot removed)
+- Selling on flea disabled by default (Softcore balance assumes this)
+- Quest keys and marked keys can appear on flea via configurable whitelists
+- Small craft/utility whitelist (e.g. knives, PM(t), headsets)
 
-Hideout crafts are great and usefull (toilet paper craft nerfed, was too OP).
+## Hideout
 
-Leveling traders and crafting is your only hope of survival. 
+- Much faster construction and crafts (defaults are aggressive; tune in config)
+- Faster bitcoin / moonshine / purified water / Cultist Circle timers
+- Higher fuel consumption to compensate
+- Scav case reward cleanup / rebalance options
+- Progressive + bigger stash options built in (no separate Progressive Stash mod required)
+- Extra / rebalanced crafts (stimulants, medical, etc.)
 
-## Hideout features:
-- 100x faster hideout construction.
-- 100x faster hiteout crafts.
-- 10x faster bitcoin mining, purified water and moonshine production.
-- 10x bigger fuel draw to compensate. (Now you will have to think about fuel. A little, but still.)
-- New crafts (Ophthalmoscope, Zagustin, CALOK, Adrenaline, 3bTG, AHF1) and rebalanced some of the vanilla ones (Clin, Paracord, Water filter, Toilet paper, EWR, MULE, Surv12, AFAK, LEDX, GRIZZLY). Working on more (Workbench and intelligence center crafts), suggestions and discussion are encouraged!
-- Did you always want to run your own personal underground meth lab in Tarkov? Obdolbos is now craftable at massive profit. 
+## Other tweaks
 
-## Various tweaks:
-- Flea is open on level 5.
-- Reshala always has his Golden TT.
-- Remove backpack restrictions (for containers [ammo, med, etc] mostly). Never again I'll see an unlootable medcase in 314.
-- 5x faster item examine time.
-- Redo insurance. Prapor is an instant return with 50% chance, costs 10% of item value, Therapist has 2 hour return with 80% chance, costs 20%.
-- Keytool buff to make it 5x5.
-- Buff to SICC case to make it actually better and a direct upgrade to Docs. And while we are here, allow it to hold keytool. It's Softcore, who cares.
-- Buff Vitality, Sniper and Surgery skill leveling (looking for more input)
-- Random-only QUEST keys are availiable on flea
-- Small list of items used in crafts is availiable on flea (and headsets. Because it's mostly preference, cmon.)
-- Custom config for HIGLY recommended mod - [TRAP'S PROGRESSIVE STASH](https://hub.sp-tarkov.com/files/file/917-trap-s-progressive-stash-3-4-0-temp). You will need the space.
-- Bigger Ammo Stacks x10
+- Flea opens at level 5 (configurable)
+- Progressive / bigger secure containers
+- Insurance rebalance (defaults): Prapor ~80% return, immediate, ~25% cost; Therapist ~60% return, immediate, ~5% cost
+- Faster examine, backpack restriction removal, bigger ammo / currency stacks, skill exp buffs, and more
 
-## Configuration:
-Extencive configuration for EVERY option in config.json
+Every option is toggleable in `config/config.json5`.
 
-## Notes:
-- No, you cannot use your new fastly mined bitcoins for barters. Because of well, reasons. Like inflation, man. It hits all of us. No one cares about crypto anymore, except you and your nerd friend Mechanic. 
+## Configuration
+
+Edit `config/config.json5`, or use the local config editor:
+
+1. Run `OpenConfigEditor.bat` from the Softcore folder  
+2. Open the browser page it starts  
+3. Toggle options and save (creates `config.json5.bak`)
+
+## Notes
+
+- Physical Bitcoin remains blocked from flea purchasing by default BSG/SPT rules; Softcore no longer ships a separate “unban bitcoins for barters” toggle.
+- `skierUsesEuros` is experimental and can require profile `salesSum` adjustment on existing characters.
+- Optional companion for flea UI examine icons: [UI Fixes](https://forge.sp-tarkov.com/mod/1342/ui-fixes) (client mod — not part of Softcore).
+
+## Compatibility
+
+- Target: **SPT ~3.11**
+- Author: ODT (upstream Softcore); this tree includes SPT 3.11 hardening and local tooling

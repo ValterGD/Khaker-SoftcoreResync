@@ -1,5 +1,5 @@
-import { IScavRecipe } from "@spt/models/eft/hideout/IHideoutProduction"
-import { ItemTpl } from "@spt/models/enums/ItemTpl"
+import { IScavRecipe } from "@spt/models/eft/hideout/IHideoutProduction";
+import { ItemTpl } from "@spt/models/enums/ItemTpl";
 
 export const scavcaseRewardItemValueRangeRubReworked = {
 	common: {
@@ -17,7 +17,7 @@ export const scavcaseRewardItemValueRangeRubReworked = {
 		min: 60001,
 		max: 1200000,
 	},
-}
+};
 
 export const scavCaseRecipesReworked: IScavRecipe[] = [
 	{
@@ -155,7 +155,7 @@ export const scavCaseRecipesReworked: IScavRecipe[] = [
 			},
 		},
 	},
-]
+];
 
 export const scavcaseWhitelist = [
 	"5447b5f14bdc2d61278b4567", // AssaultRifle
@@ -251,7 +251,7 @@ export const scavcaseWhitelist = [
 	// "64b69b0c8f3be32ed22682f8", // CultistAmulet
 	// "65ddcc7aef36f6413d0829b9", // MarkOfUnknown
 	// "6672e40ebb23210ae87d39eb", // PlantingKits
-]
+];
 export const scavcaseItemBlacklist = [
 	// Blacklist (itemIDs) to always exclude items from reward list
 	"660bbc47c38b837877075e47", // Encrypted flash drive: 10000
@@ -307,4 +307,4 @@ export const scavcaseItemBlacklist = [
 	"5df8a6a186f77412640e2e80", // Christmas tree ornament (Red): 7000,
 	"5df8a72c86f77412640e2e83", // Christmas tree ornament (Silver): 10000,
 	"5df8a77486f77412672a1e3f", // Christmas tree ornament (Violet): 20000,
-]
+];

@@ -1,6 +1,6 @@
-import { ItemTpl } from "@spt/models/enums/ItemTpl"
+import { ItemTpl } from "@spt/models/enums/ItemTpl";
 export const questKeys = [
-	// Whitelist for quest keys updated for 3.10 taken from the Wiki some are commented out for balancing
+	// Whitelist for quest keys (wiki-based). Some entries commented out for balancing. Synced additions for SPT 3.11.4.
 	//Factory
 	ItemTpl.KEY_FACTORY_EMERGENCY_EXIT,
 	ItemTpl.KEYCARD_TERRAGROUP_STORAGE_ROOM,
@@ -15,6 +15,8 @@ export const questKeys = [
 	//ItemTpl.KEY_DORM_ROOM_314_MARKED,
 	//ItemTpl.KEY_MACHINERY,
 	ItemTpl.KEY_PORTABLE_BUNKHOUSE,
+	ItemTpl.KEY_GAS_STATION_STORAGE_ROOM,
+	ItemTpl.KEY_MILITARY_CHECKPOINT,
 	//ItemTpl.KEY_TARCONE_DIRECTORS_OFFICE,
 	//ItemTpl.KEY_TRAILER_PARK_PORTABLE_CABIN,
 	//ItemTpl.KEY_UNKNOWN,
@@ -80,7 +82,8 @@ export const questKeys = [
 	ItemTpl.KEY_TERRAGROUP_SCIENCE_OFFICE,
 	//Others
 	ItemTpl.KEY_MISSAM_FORKLIFT,
-]
+	ItemTpl.QUEST_TARKOV_CITY_SOUVENIR_KEY,
+];
 
 export const markedKeys = [
 	ItemTpl.KEY_DORM_ROOM_314_MARKED,
@@ -90,4 +93,4 @@ export const markedKeys = [
 	ItemTpl.KEY_RBPKPM_MARKED,
 	ItemTpl.KEY_MYSTERIOUS_ROOM_MARKED,
 	ItemTpl.KEY_ABANDONED_FACTORY_MARKED,
-]
+];

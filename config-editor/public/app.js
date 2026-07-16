@@ -94,7 +94,7 @@ const SECTION_CHILD_ORDER = {
 	insuranceChanges: ["praporInsuranceChanges", "therapistInsuranceChanges"],
 	"insuranceChanges.praporInsuranceChanges": ["returnTime"],
 	"insuranceChanges.therapistInsuranceChanges": ["returnTime"],
-	otherTweaks: ["biggerAmmoStacks"],
+	otherTweaks: ["skillExpBuffs", "biggerAmmoStacks"],
 }
 
 function sortChildEntries(parentPath, childrenMap) {

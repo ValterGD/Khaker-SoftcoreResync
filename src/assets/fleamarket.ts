@@ -1,5 +1,5 @@
-import { ItemTpl } from "@spt/models/enums/ItemTpl"
-import { BaseClasses } from "@spt/models/enums/BaseClasses"
+import { BaseClasses } from "@spt/models/enums/BaseClasses";
+import { ItemTpl } from "@spt/models/enums/ItemTpl";
 
 export const whitelist = [
 	// Whitelist for items that can be bartered FOR on flea, outside of fleaWhitelist categories
@@ -42,7 +42,7 @@ export const whitelist = [
 	"5ea05cf85ad9772e6624305d", // Tac-Kek FAST MT helmet (Replica)
 	"67449b6c89d5e1ddc603f504", // Contraband case key
 	ItemTpl.BARREL_MK47_409MM,
-]
+];
 
 export const actualBaseClasses = [
 	"566162e44bdc2d3f298b4573", // CompoundItem
@@ -155,8 +155,14 @@ export const actualBaseClasses = [
 	"64b69b0c8f3be32ed22682f8", // CultistAmulet
 	"65ddcc7aef36f6413d0829b9", // MarkOfUnknown
 	"6672e40ebb23210ae87d39eb", // PlantingKits
-	"6759673c76e93d8eb20b2080" // Flyer
-]
+	"6759673c76e93d8eb20b2080", // Flyer
+	"5447bee84bdc2dc3278b4569", // Special weapon
+	"550aa4af4bdc2dd4348b456e", // Compensator
+	"550ad14d4bdc2dd5348b456c", // PMS
+	"55818a604bdc2db5418b457e", // Mag shaft
+	"55818b0e4bdc2dde698b456e", // Laser designator
+	"55818b1d4bdc2d5b648b4572", // Rail covers
+];
 
 export const fleaBarterRequestWhitelist = [
 	// Items that can be REQUESTED for flea offers
@@ -275,7 +281,7 @@ export const fleaBarterRequestWhitelist = [
 	// "65ddcc7aef36f6413d0829b9", // MarkOfUnknown - keep blacklisted
 	// "6672e40ebb23210ae87d39eb", // PlantingKits - keep blacklisted
 	// "6759673c76e93d8eb20b2080", // Flyer - keep blacklisted
-]
+];
 
 export const requestWhitelist = {
 	// Whitelist for specific items that can be REQUESTED for flea offers and flea price patch. Those items cannot be bought, but can be requested.
@@ -295,7 +301,7 @@ export const requestWhitelist = {
 	"67586c61a0c49554ed0bb4a8": 0, // SHYSHKA
 	"67586af7036d7f3da60c3612": 0, // pickles
 	"67586b7e49c2fa592e0d8ed9": 0, // olivie
-}
+};
 
 export const fleaListingsWhitelistHandBook = [
 	// Whitelist for ENABLING BUYING on flea, used in Pacifist_FleaMarket
@@ -388,22 +394,7 @@ export const fleaListingsWhitelistHandBook = [
 	// "5c518ec986f7743b68682ce2", // Mechanical keys
 	// "5c518ed586f774119a772aee", // Electronic keys
 	// "6564b96a189fe36f356d177c", // hidden armor incerts
-]
-
-export const fleaBarterRequestBlacklistItems = [
-	// unused?
-	ItemTpl.DRINK_BOTTLE_OF_TARKOVSKAYA_VODKA_BAD,
-	ItemTpl.BARTER_CHRISTMAS_TREE_ORNAMENT_VIOLET,
-	ItemTpl.BARTER_CHRISTMAS_TREE_ORNAMENT_SILVER,
-	ItemTpl.BARTER_CHRISTMAS_TREE_ORNAMENT_RED,
-	ItemTpl.BARTER_DOGTAGT,
-	ItemTpl.BARTER_DOGTAG_BEAR,
-	ItemTpl.BARTER_DOGTAG_BEAR_EOD,
-	ItemTpl.BARTER_DOGTAG_BEAR_TUE,
-	ItemTpl.BARTER_DOGTAG_USEC,
-	ItemTpl.BARTER_DOGTAG_USEC_EOD,
-	ItemTpl.BARTER_DOGTAG_USEC_TUE,
-]
+];
 
 export const pacifistFenceItemBaseWhitelist = [
 	BaseClasses.DRINK,
@@ -424,10 +415,10 @@ export const pacifistFenceItemBaseWhitelist = [
 	BaseClasses.FUEL,
 	BaseClasses.STIMULATOR,
 	"66abb0743f4d8b145b1612c1", // Multitools (0.16)
-]
+];
 
 export const BSGblacklist = [
-	// BSGblacklist from 3.10.2, hardcoded for safety, NEED TO UPDATE ON NEW PATCHES!!!!!!!
+	// BSGblacklist synced from SPT 3.11.4 CanSellOnRagfair=false. Hardcoded for safety; re-check on new patches.
 	// DON'T TOUCH THIS
 	// DON'T TOUCH THIS
 	// DON'T TOUCH THIS
@@ -786,4 +777,184 @@ export const BSGblacklist = [
 	"67409848d0b2f8eb9b034db9", // Sealed box
 	"674098588466ebb03408b210", // Opened box
 	"6740987b89d5e1ddc603f4f0", // Locked case
-]
+
+	// --- Added for SPT 3.11.4 sync ---
+	"676009ddb623f3b8ba079419", // .50 AE Copper Solid ammo pack (20 pcs)
+	"676009ed8f1fee08740f9479", // .50 AE FMJ ammo pack (20 pcs)
+	"67600a0e84e242067d0dc4cd", // .50 AE Hawk JSP ammo pack (20 pcs)
+	"676009fe8f1fee08740f947c", // .50 AE JHP ammo pack (20 pcs)
+	"67657773b83469e4f102dc27", // 20/70 Dangerous Game Slug ammo pack (25 pcs)
+	"676577166d874f6502106a21", // 20/70 Flechette ammo pack (25 pcs)
+	"67657764c832f8c59c016d45", // 20/70 TSS Armor Piercing Slug ammo pack (25 pcs)
+	"67458730df3c1da90b0b052b", // 5.11 Tactical RUSH 100 backpack (Black)
+	"67600a42b32eb5d23e0eb459", // 6.8x51mm SIG FMJ ammo pack (20 pcs)
+	"67600a516f01341c9106ab4c", // 6.8x51mm SIG Hybrid ammo pack (20 pcs)
+	"6768c25aa7b238f14a08d3f6", // 7.62x51mm M80A1
+	"6769b8e3c1a1466c850658a8", // 7.62x51mm M80A1 ammo pack (20 pcs)
+	"6761770e48fa5c377e06fc3c", // AR-10 7.62x51 X Products X-25 50-round drum magazine
+	"6761765f1f08ed5e8800b7a6", // AR-15 5.56x45 Beta C-Mag 100-round drum magazine
+	"67614b542eb91250020f2b86", // Armband (Prestige 1)
+	"67614b6b47c71ea3d40256d7", // Armband (Prestige 2)
+	"666073159916667083033cb9", // Battered diary
+	"664a5775f3d3570fba06be64", // Bison VS Undertaker poster pack
+	"67641b461c2eb66ade05dba6", // Cyclone Shakhin 3.7x thermal scope
+	"675f7b168d28a25ec7007dbb", // Delivery crew report
+	"5c0a5a5986f77476aa30ae64", // DEVELOPER secure container
+	"675dc9d37ae1a8792107ca96", // Dogtag BEAR
+	"675dcb0545b1a2d108011b2b", // Dogtag BEAR
+	"6764202ae307804338014c1a", // Dogtag USEC
+	"6764207f2fa5e32733055c4a", // Dogtag USEC
+	"5696686a4bdc2da3298b456a", // Dollars
+	"664b69e8e1238e506d3630af", // Easy Money poster pack
+	"664b69f3a082271bc46c4e13", // Easy Money poster pack
+	"569668774bdc2da2298b4568", // Euros
+	"6707d13e4e617ec94f0e5631", // Flash drive with special software
+	"639af924d0446708ee62294e", // FN40GL Mk2 grenade launcher
+	"639c3fbbd0446708ee622ee9", // FN40GL Mk2 grenade launcher
+	"671d8ac8a3e45c1f59082799", // Glock 9x19 19-round magazine (Coyote)
+	"5d235b4d86f7742e017bc88a", // GP coin
+	"671d8b8c0959c721a50ca838", // HK USP Tactical .45 ACP 12-round magazine
+	"6759e07e4ff23436160d7fed", // I Bear Loot poster
+	"657857faeff4c850222dff1b", // Kalashnikov PKTM 7.62x54R Modernized Tank Machine Gun
+	"67614b3ab8c060ebb204b106", // Khorovod armband
+	"57cd379a24597778e7682ecf", // Kiba Arms Tactical Tomahawk
+	"664b69c5a082271bc46c4e11", // Killa and Tagilla poster pack
+	"67499b9b909d2013670a5029", // KOSA UAV electronic jamming device
+	"67499d4deca8acb2d206163b", // KOSA UAV electronic jamming device
+	"67b70e43f753cf9f7a0a07a6", // LATAM Drops Event 2025 case (Common)
+	"67b72c64f753cf9f7a0a07aa", // LATAM Drops Event 2025 case (Epic)
+	"67b72271e5673725070b0456", // LATAM Drops Event 2025 case (Rare)
+	"66588b514de4820934746dc6", // Locked equipment crate (Common)
+	"6658285190486915542256c4", // Locked equipment crate (Epic)
+	"66588ba291f6e93c4c06efef", // Locked supply crate (Common)
+	"665828c44de4820934746ce4", // Locked supply crate (Epic)
+	"66588bb047fbd536a674240e", // Locked valuables crate (Common)
+	"665828f490486915542256c6", // Locked valuables crate (Epic)
+	"66588b6dcb48a73e674b2649", // Locked weapon crate (Common)
+	"66582889efd94e2d665b14a2", // Locked weapon crate (Epic)
+	"671d8b38b769f0d88c0950f8", // M1911A1 .45 ACP Wilson Combat 7-round magazine
+	"675aaa8f7f3c962069072b27", // Minefield map (Lighthouse)
+	"675aaa003107dac10006332f", // Minefield map (Reserve)
+	"675aaa9a3107dac100063331", // Minefield map (Woods)
+	"671d8617a3e45c1f5908278c", // MP-443 Grach 9x19 18-round magazine
+	"675aaae75a3ab8372d0b02a7", // Note with code word Adaptation
+	"675aaaf674a7619a5304c233", // Note with code word Ark
+	"675aab0d6b6addc02a08f097", // Note with code word Heartbeat
+	"675aaae1dcf102478202c537", // Note with code word Onyx
+	"675aaab74bca0b001d02f356", // Note with code word Voron
+	"64f09c02b63b74469b6c149f", // Paramedic's GPhone X
+	"670e8eab8c1bb0e5a7075acf", // PM 9x18PM 90-93 8-round magazine
+	"67506ca81f18589016006aa6", // PNV-57E night vision goggles
+	"557ffd194bdc2d28148b457f", // Pockets
+	"60c7272c204bc17802313365", // Pockets 1x3
+	"5af99e9186f7747c447120b8", // Pockets Large
+	"664fce7a90294949fe2d81cb", // Ref dirt
+	"5449016a4bdc2d6f028b456f", // Roubles
+	"66d98233302686954b0c6f81", // RSP-30 reactive signal cartridge (Blue)
+	"675ea3d6312c0a5c4e04e317", // RSP-30 reactive signal cartridge (Firework)
+	"674fe9a75e51f1c47c04ec23", // Saiga-12K 12ga automatic shotgun
+	"673cab3e03c6a20581028bc1", // Sako TRG M10 .338 LM bolt-action sniper rifle
+	"64897ffc3656831810043165", // Sealed weapon case
+	"64898e9db18e646e992aba47", // Sealed weapon case
+	"648990314b4d2b31b63a46fc", // Sealed weapon case
+	"648996987063b903ff4b8561", // Sealed weapon case
+	"6489981f7063b903ff4b8565", // Sealed weapon case
+	"64899a35fc093676bb0f57e3", // Sealed weapon case
+	"64899ec0a236de328b12db52", // Sealed weapon case
+	"64899f4189de40533661a0c0", // Sealed weapon case
+	"6489a0a4fc493c59d15fec05", // Sealed weapon case
+	"6489a233a236de328b12db56", // Sealed weapon case
+	"6489a344fc493c59d15fec0f", // Sealed weapon case
+	"6489a7d87063b903ff4b85cc", // Sealed weapon case
+	"6489a97645f9ca4ba51c4dd0", // Sealed weapon case
+	"6489aa584b6fc03d00374e59", // Sealed weapon case
+	"6489ab9645f9ca4ba51c4dd7", // Sealed weapon case
+	"6489b2b131a2135f0d7d0fcb", // Sealed weapon case
+	"6489b73cebac5a4a1b73cab7", // Sealed weapon case
+	"6489b88bcf0cd80b7e749069", // Sealed weapon case
+	"6489b91dd0c36c0a4925c4b4", // Sealed weapon case
+	"6489b99eebac5a4a1b73cabc", // Sealed weapon case
+	"6489ba157c07471efa3e03b4", // Sealed weapon case
+	"6489ba92a74e43447b64d5e2", // Sealed weapon case
+	"6489bbd6d0c36c0a4925c4b8", // Sealed weapon case
+	"6489bd7b79295b4f753d486a", // Sealed weapon case
+	"6489bed4a53c8c047c3dc361", // Sealed weapon case
+	"6489bfa844d98e01bc4c420e", // Sealed weapon case
+	"6489c03c8bc5233fdc78e788", // Sealed weapon case
+	"6489c0508bc5233fdc78e78c", // Sealed weapon case
+	"6489c0df7c07471efa3e03b8", // Sealed weapon case
+	"6489c0f731a2135f0d7d0fd5", // Sealed weapon case
+	"6489c12f8bc5233fdc78e790", // Sealed weapon case
+	"6489c164a53c8c047c3dc365", // Sealed weapon case
+	"6489c200cf0cd80b7e74906d", // Sealed weapon case
+	"6489c2aad0c36c0a4925c4bc", // Sealed weapon case
+	"6489c30331a2135f0d7d0fd9", // Sealed weapon case
+	"6489c46eebac5a4a1b73cac0", // Sealed weapon case
+	"6489c5cb44d98e01bc4c4212", // Sealed weapon case
+	"6489c65cd0c36c0a4925c4c0", // Sealed weapon case
+	"6489c753a74e43447b64d5e6", // Sealed weapon case
+	"6489c80e7c07471efa3e03bc", // Sealed weapon case
+	"6489c8a1a53c8c047c3dc369", // Sealed weapon case
+	"6489c8dba53c8c047c3dc36d", // Sealed weapon case
+	"6489c99f7c07471efa3e03c0", // Sealed weapon case
+	"6489ca66d0c36c0a4925c4c4", // Sealed weapon case
+	"6489cad98bc5233fdc78e794", // Sealed weapon case
+	"6489cb4fa74e43447b64d5ea", // Sealed weapon case
+	"6489cc4379295b4f753d486e", // Sealed weapon case
+	"6489cca131a2135f0d7d0fdd", // Sealed weapon case
+	"6489d812cf0cd80b7e749071", // Sealed weapon case
+	"6489d89debac5a4a1b73caf7", // Sealed weapon case
+	"5c0a794586f77461c458f892", // Secure container Boss
+	"676008db84e242067d0dc4c9", // Secure container Kappa (Desecrated)
+	"675f7acc4076a741a3061566", // TerraGroup shipment report
+	"6707d0804e617ec94f0e562f", // TG-Vi-24 lethal vaccine
+	"6707d0bdaab679420007e01a", // TG-Vi-24 true vaccine
+	"64f6f4c5911bcdfe8b03b0dc", // Tournament secured container
+	"671d85439ae8365d69117ba6", // TT 7.62x25 tt-105 8-round magazine
+	"6694f4101ae1778e310f4f8e", // Twitch Drops Summer 2024 case (Common)
+	"66a3896972c8e72507028806", // Twitch Drops Summer 2024 case (Common)
+	"66a3896de45f71bf1009e45a", // Twitch Drops Summer 2024 case (Common)
+	"66aa3a180d6ecb50a21a4e1a", // Twitch Drops Summer 2024 case (Common)
+	"6694f423909d2322a8073151", // Twitch Drops Summer 2024 case (Epic)
+	"66a389c0705adefa710cdeaa", // Twitch Drops Summer 2024 case (Epic)
+	"66a389c60982fc7e4c091c51", // Twitch Drops Summer 2024 case (Epic)
+	"66aa3a3800b2c42adb07d13e", // Twitch Drops Summer 2024 case (Epic)
+	"6694f418c74d8a180f0f78c0", // Twitch Drops Summer 2024 case (Rare)
+	"66a3898c1df2a447cc0d3c35", // Twitch Drops Summer 2024 case (Rare)
+	"66a3898f0982fc7e4c091c4d", // Twitch Drops Summer 2024 case (Rare)
+	"66aa3a31efb1b8119f0196c7", // Twitch Drops Summer 2024 case (Rare)
+	"676a93c51888885b4e008b18", // Twitch Winter 2025 case (Common)
+	"676a95041888885b4e008b36", // Twitch Winter 2025 case (Common)
+	"676a98d7b4ba2f4afa04c704", // Twitch Winter 2025 case (Common)
+	"676a9a5c744595610f0ed501", // Twitch Winter 2025 case (Common)
+	"676a9b15b4ba2f4afa04c7ad", // Twitch Winter 2025 case (Common)
+	"676a9b1afe1fc45172014d32", // Twitch Winter 2025 case (Common)
+	"676a9bc6744595610f0ed52e", // Twitch Winter 2025 case (Common)
+	"676aa104fe1fc45172014da3", // Twitch Winter 2025 case (Epic)
+	"676aa29243000db5340061b5", // Twitch Winter 2025 case (Epic)
+	"676aa30ffe1fc45172014dce", // Twitch Winter 2025 case (Epic)
+	"676aa37ff90b6f429601afb5", // Twitch Winter 2025 case (Epic)
+	"676aa3cf7a232aa5c70bda8d", // Twitch Winter 2025 case (Epic)
+	"676aa3fc20a7cc6f4309e078", // Twitch Winter 2025 case (Epic)
+	"676aa450fe1fc45172014df2", // Twitch Winter 2025 case (Epic)
+	"676a9da81888885b4e008c51", // Twitch Winter 2025 case (Rare)
+	"676a9e46744595610f0ed53f", // Twitch Winter 2025 case (Rare)
+	"676a9f03744595610f0ed55f", // Twitch Winter 2025 case (Rare)
+	"676a9fc7a65670a58c084c9e", // Twitch Winter 2025 case (Rare)
+	"676aa016744595610f0ed563", // Twitch Winter 2025 case (Rare)
+	"676aa025fe1fc45172014d9f", // Twitch Winter 2025 case (Rare)
+	"676aa0f11888885b4e008c8b", // Twitch Winter 2025 case (Rare)
+	"6389c88b33a719183c7f63b6", // Ultralink Satellite Internet Station
+	"6658876e146af22739040fad", // Unlocked equipment crate (Common)
+	"6658291eefd94e2d665b14a4", // Unlocked equipment crate (Epic)
+	"6658892e6e007c6f33662002", // Unlocked supply crate (Common)
+	"66582972ac60f009f270d2aa", // Unlocked supply crate (Epic)
+	"665886abdaadd1069736c539", // Unlocked valuables crate (Common)
+	"665829a6efd94e2d665b14a8", // Unlocked valuables crate (Epic)
+	"665888282c4a1b73af576b77", // Unlocked weapon crate (Common)
+	"665829424de4820934746ce6", // Unlocked weapon crate (Epic)
+	"6759bb94b8913ff13e049669", // What You Seek poster
+	"65e080be269cbd5c5005e529", // Карманы 1 на 4 TUE
+	"627a4e6b255f7527fb05a0f6", // Карманы 1 на 4 со спец слотами
+	"64cbd95a29b9b4283e216ff5", // Карманы 2 на 3
+];

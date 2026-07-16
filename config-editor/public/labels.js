@@ -87,6 +87,8 @@ window.SOFTCORE_LABELS = {
 		returnChance: "Return Chance (%)",
 		insuranceCostPercentage: "Insurance Cost (%)",
 		skillExpBuffs: "Skill Exp Buffs",
+		skillExpMultiplier: "Skill Exp Multiplier",
+		weaponTreatmentMultiplier: "Weapon Treatment Multiplier",
 		signalPistolInSpecialSlots: "Signal Pistol in Special Slots",
 		unexaminedItemsAreBack: "Unexamined Items Are Back",
 		fasterExamineTime: "Faster Examine Time",

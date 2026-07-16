@@ -1,22 +1,22 @@
-import { IHideoutProduction } from "@spt/models/eft/hideout/IHideoutProduction"
-import { ItemTpl } from "@spt/models/enums/ItemTpl"
+import { IHideoutProduction } from "@spt/models/eft/hideout/IHideoutProduction";
+import { ItemTpl } from "@spt/models/enums/ItemTpl";
 export const craftingAdjustments = [
 	{
 		id: ItemTpl.BARTER_TOILET_PAPER,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 1
+			craft.count = 1;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_CLIN_WINDOW_CLEANER,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 4
+			craft.count = 4;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_PARACORD,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 2
+			craft.count = 2;
 		},
 	},
 	{
@@ -24,91 +24,91 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
-			craft.count = 1
+			craft.count = 1;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_WATER_FILTER,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_GAS_MASK_AIR_FILTER)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_GAS_MASK_AIR_FILTER);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 2
+			requirement.count = 2;
 		},
 	},
 	{
 		id: ItemTpl.DRINK_EMERGENCY_WATER_RATION,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 3
+			craft.count = 3;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_CAN_OF_MAJAICA_COFFEE_BEANS,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 3
+			craft.count = 3;
 		},
 	},
 	{
 		id: ItemTpl.DRINK_BOTTLE_OF_WATER_06L,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 16
+			craft.count = 16;
 		},
 	},
 	{
 		id: ItemTpl.STIM_MULE_STIMULANT_INJECTOR,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 2
+			craft.count = 2;
 		},
 	},
 	{
 		id: ItemTpl.STIM_ETGCHANGE_REGENERATIVE_STIMULANT_INJECTOR,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 2
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDICAL_CALOKB_HEMOSTATIC_APPLICATOR)
+			craft.count = 2;
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDICAL_CALOKB_HEMOSTATIC_APPLICATOR);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 2
+			requirement.count = 2;
 		},
 	},
 	{
 		id: ItemTpl.MEDKIT_AFAK_TACTICAL_INDIVIDUAL_FIRST_AID_KIT,
 		adjust: (craft: IHideoutProduction) => {
-			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDKIT_IFAK_INDIVIDUAL_FIRST_AID_KIT)
+			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDKIT_IFAK_INDIVIDUAL_FIRST_AID_KIT);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 1
-			requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDICAL_ARMY_BANDAGE)
+			requirement.count = 1;
+			requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDICAL_ARMY_BANDAGE);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.templateId = ItemTpl.MEDICAL_CALOKB_HEMOSTATIC_APPLICATOR
+			requirement.templateId = ItemTpl.MEDICAL_CALOKB_HEMOSTATIC_APPLICATOR;
 		},
 	},
 	{
 		id: ItemTpl.MEDICAL_SURV12_FIELD_SURGICAL_KIT,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDICAL_SURV12_FIELD_SURGICAL_KIT)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.MEDICAL_SURV12_FIELD_SURGICAL_KIT);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 2
-			requirement.templateId = ItemTpl.MEDICAL_CMS_SURGICAL_KIT
+			requirement.count = 2;
+			requirement.templateId = ItemTpl.MEDICAL_CMS_SURGICAL_KIT;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_PORTABLE_DEFIBRILLATOR,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PORTABLE_POWERBANK)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PORTABLE_POWERBANK);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 4
+			requirement.count = 4;
 		},
 	},
 	{
@@ -116,7 +116,7 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
 		},
@@ -124,61 +124,61 @@ export const craftingAdjustments = [
 	{
 		id: ItemTpl.MEDICAL_CMS_SURGICAL_KIT,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_MEDICAL_TOOLS)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_MEDICAL_TOOLS);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 2
+			requirement.count = 2;
 		},
 	},
 	{
 		id: ItemTpl.MEDKIT_GRIZZLY_MEDICAL_KIT,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 1
+			craft.count = 1;
 		},
 	},
 	{
 		id: ItemTpl.STIM_SJ6_TGLABS_COMBAT_STIMULANT_INJECTOR,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 3
+			craft.count = 3;
 		},
 	},
 	{
 		id: ItemTpl.INFO_TOPOGRAPHIC_SURVEY_MAPS,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 2
+			craft.count = 2;
 		},
 	},
 	{
 		id: ItemTpl.INFO_MILITARY_FLASH_DRIVE,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 1
-			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.INFO_SECURE_FLASH_DRIVE)
+			craft.count = 1;
+			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.INFO_SECURE_FLASH_DRIVE);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.templateId = ItemTpl.BARTER_VPX_FLASH_STORAGE_MODULE
-			requirement = craft.requirements.find((requirement) => requirement.type === "Area")
+			requirement.templateId = ItemTpl.BARTER_VPX_FLASH_STORAGE_MODULE;
+			requirement = craft.requirements.find((requirement) => requirement.type === "Area");
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.requiredLevel = 2
+			requirement.requiredLevel = 2;
 			// biome-ignore lint/complexity/noForEach: smol boi
 			craft.requirements.forEach((x) => {
 				if (x.count) {
-					x.count = 1
+					x.count = 1;
 				}
-			})
+			});
 		},
 	},
 	{
 		id: ItemTpl.INFO_INTELLIGENCE_FOLDER,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.INFO_MILITARY_FLASH_DRIVE)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.INFO_MILITARY_FLASH_DRIVE);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 1
+			requirement.count = 1;
 		},
 	},
 	{
@@ -186,7 +186,7 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 2
+					requirement.count = 2;
 				}
 			}
 		},
@@ -194,38 +194,38 @@ export const craftingAdjustments = [
 	{
 		id: ItemTpl.BARTER_VIRTEX_PROGRAMMABLE_PROCESSOR,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_MILITARY_CIRCUIT_BOARD)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_MILITARY_CIRCUIT_BOARD);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 1
+			requirement.count = 1;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_GRAPHICS_CARD,
 		adjust: (craft: IHideoutProduction) => {
-			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_VPX_FLASH_STORAGE_MODULE)
+			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_VPX_FLASH_STORAGE_MODULE);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 1
-			requirement.templateId = ItemTpl.BARTER_VIRTEX_PROGRAMMABLE_PROCESSOR
-			requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PC_CPU)
+			requirement.count = 1;
+			requirement.templateId = ItemTpl.BARTER_VIRTEX_PROGRAMMABLE_PROCESSOR;
+			requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PC_CPU);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 1
-			requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PRINTED_CIRCUIT_BOARD)
+			requirement.count = 1;
+			requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PRINTED_CIRCUIT_BOARD);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.count = 1
+			requirement.count = 1;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_MILITARY_CIRCUIT_BOARD,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 2
+			craft.count = 2;
 		},
 	},
 	{
@@ -233,10 +233,10 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 				if (requirement.templateId === ItemTpl.INFO_SAS_DRIVE) {
-					requirement.templateId = ItemTpl.SPECIALSCOPE_ARMASIGHT_VULCAN_MG_35X_BRAVO_NIGHT_VISION_SCOPE
+					requirement.templateId = ItemTpl.SPECIALSCOPE_ARMASIGHT_VULCAN_MG_35X_BRAVO_NIGHT_VISION_SCOPE;
 				}
 			}
 		},
@@ -274,7 +274,7 @@ export const craftingAdjustments = [
 					type: "QuestComplete",
 					questId: "63966fccac6f8f3c677b9d89",
 				},
-			]
+			];
 		},
 	},
 	{
@@ -282,7 +282,7 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
 		},
@@ -290,34 +290,34 @@ export const craftingAdjustments = [
 	{
 		id: ItemTpl.BARTER_GUNPOWDER_HAWK,
 		adjust: (craft: IHideoutProduction) => {
-			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_CLASSIC_MATCHES)
+			let requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_CLASSIC_MATCHES);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.templateId = ItemTpl.BARTER_CAN_OF_THERMITE
-			requirement = craft.requirements.find((requirement) => requirement.type === "Area")
+			requirement.templateId = ItemTpl.BARTER_CAN_OF_THERMITE;
+			requirement = craft.requirements.find((requirement) => requirement.type === "Area");
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.requiredLevel = 2
+			requirement.requiredLevel = 2;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_SPARK_PLUG,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 4
+			craft.count = 4;
 		},
 	},
 	{
 		// this will break
 		id: ItemTpl.BARTER_PRINTED_CIRCUIT_BOARD,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 3
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_GAS_ANALYZER)
+			craft.count = 3;
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_GAS_ANALYZER);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.templateId = ItemTpl.BARTER_GEIGERMULLER_COUNTER
+			requirement.templateId = ItemTpl.BARTER_GEIGERMULLER_COUNTER;
 		},
 	},
 	{
@@ -340,13 +340,13 @@ export const craftingAdjustments = [
 					templateId: ItemTpl.BARTER_TOOLSET,
 					type: "Tool",
 				},
-			]
+			];
 		},
 	},
 	{
 		id: ItemTpl.BARTER_GREENBAT_LITHIUM_BATTERY,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 2
+			craft.count = 2;
 			craft.requirements = [
 				{
 					areaType: 10,
@@ -364,7 +364,7 @@ export const craftingAdjustments = [
 					templateId: ItemTpl.BARTER_ROUND_PLIERS,
 					type: "Tool",
 				},
-			]
+			];
 		},
 	},
 	{
@@ -372,18 +372,18 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 2
+					requirement.count = 2;
 				}
 			}
 		},
-	},	
+	},
 	{
 		id: ItemTpl.BARTER_BROKEN_LCD,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 1
+			craft.count = 1;
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
 		},
@@ -391,7 +391,7 @@ export const craftingAdjustments = [
 	{
 		id: ItemTpl.AMMO_23X75_ZVEZDA,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 20
+			craft.count = 20;
 			craft.requirements = [
 				{
 					areaType: 10,
@@ -427,33 +427,33 @@ export const craftingAdjustments = [
 					templateId: ItemTpl.MULTITOOLS_LEATHERMAN_MULTITOOL,
 					type: "Tool",
 				},
-			]
+			];
 		},
 	},
 	{
 		id: ItemTpl.BARTER_RECHARGEABLE_BATTERY,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PORTABLE_POWERBANK)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.BARTER_PORTABLE_POWERBANK);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.templateId = ItemTpl.BARTER_ELECTRIC_DRILL
+			requirement.templateId = ItemTpl.BARTER_ELECTRIC_DRILL;
 		},
 	},
 	{
 		id: ItemTpl.BARTER_CAN_OF_THERMITE,
 		adjust: (craft: IHideoutProduction) => {
-			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.KEY_DORM_ROOM_308)
+			const requirement = craft.requirements.find((requirement) => requirement.templateId === ItemTpl.KEY_DORM_ROOM_308);
 			if (!requirement) {
-				return
+				return;
 			}
-			requirement.templateId = ItemTpl.KNIFE_BARS_A2607_DAMASCUS
+			requirement.templateId = ItemTpl.KNIFE_BARS_A2607_DAMASCUS;
 		},
 	},
 	{
 		id: ItemTpl.AMMO_45ACP_AP,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 120
+			craft.count = 120;
 			craft.requirements = [
 				{
 					areaType: 10,
@@ -489,50 +489,50 @@ export const craftingAdjustments = [
 					templateId: ItemTpl.BARTER_SET_OF_FILES_MASTER,
 					type: "Tool",
 				},
-			]
+			];
 		},
 	},
-//	{
-//		id: ItemTpl.AMMO_57X28_SS190,
-//		adjust: (craft: IHideoutProduction) => {
-//			craft.requirements = [
-//				{
-//					areaType: 10,
-//					requiredLevel: 2,
-//					type: "Area",
-//				},
-//				{
-//					templateId: ItemTpl.BARTER_HAND_DRILL,
-//					type: "Tool",
-//				},
-//				{
-//					templateId: ItemTpl.BARTER_PLIERS_ELITE,
-//					type: "Tool",
-//				},
-//				{
-//					templateId: ItemTpl.AMMO_57X28_SS197SR,
-//					count: 180,
-//					isFunctional: false,
-//					isEncoded: false,
-//					type: "Item",
-//				},
-//				{
-//					templateId: ItemTpl.BARTER_GUNPOWDER_HAWK,
-//					count: 1,
-//					isFunctional: false,
-//					isEncoded: false,
-//					type: "Item",
-//				},
-//				{
-//					templateId: ItemTpl.BARTER_PACK_OF_NAILS,
-//					count: 2,
-//					isFunctional: false,
-//					isEncoded: false,
-//					type: "Item",
-//				},
-//			]
-//		},
-//	},
+	//	{
+	//		id: ItemTpl.AMMO_57X28_SS190,
+	//		adjust: (craft: IHideoutProduction) => {
+	//			craft.requirements = [
+	//				{
+	//					areaType: 10,
+	//					requiredLevel: 2,
+	//					type: "Area",
+	//				},
+	//				{
+	//					templateId: ItemTpl.BARTER_HAND_DRILL,
+	//					type: "Tool",
+	//				},
+	//				{
+	//					templateId: ItemTpl.BARTER_PLIERS_ELITE,
+	//					type: "Tool",
+	//				},
+	//				{
+	//					templateId: ItemTpl.AMMO_57X28_SS197SR,
+	//					count: 180,
+	//					isFunctional: false,
+	//					isEncoded: false,
+	//					type: "Item",
+	//				},
+	//				{
+	//					templateId: ItemTpl.BARTER_GUNPOWDER_HAWK,
+	//					count: 1,
+	//					isFunctional: false,
+	//					isEncoded: false,
+	//					type: "Item",
+	//				},
+	//				{
+	//					templateId: ItemTpl.BARTER_PACK_OF_NAILS,
+	//					count: 2,
+	//					isFunctional: false,
+	//					isEncoded: false,
+	//					type: "Item",
+	//				},
+	//			]
+	//		},
+	//	},
 	{
 		id: ItemTpl.AMMO_556X45_SOST,
 		adjust: (craft: IHideoutProduction) => {
@@ -560,7 +560,7 @@ export const craftingAdjustments = [
 					templateId: ItemTpl.BARTER_PLIERS_ELITE,
 					type: "Tool",
 				},
-			]
+			];
 		},
 	},
 	{
@@ -572,7 +572,7 @@ export const craftingAdjustments = [
 				isFunctional: false,
 				isEncoded: false,
 				type: "Item",
-			})
+			});
 		},
 	},
 	{
@@ -610,49 +610,49 @@ export const craftingAdjustments = [
 					type: "QuestComplete",
 					questId: "6179ad0a6e9dd54ac275e3f2",
 				},
-			]
+			];
 		},
 	},
-//	{
-//		id: ItemTpl.AMMO_366TKM_APM,
-//		adjust: (craft: IHideoutProduction) => {
-//			craft.requirements = [
-//				{
-//					areaType: 10,
-//					requiredLevel: 2,
-//					type: "Area",
-//				},
-//				{
-//					templateId: ItemTpl.AMMO_9X39_SPP,
-//					count: 100,
-//					isFunctional: false,
-//					isEncoded: false,
-//					type: "Item",
-//				},
-//				{
-//					templateId: ItemTpl.AMMO_762X39_HP,
-//					count: 100,
-//					isFunctional: false,
-//					isEncoded: false,
-//					type: "Item",
-//				},
-//				{
-//					templateId: ItemTpl.BARTER_PLIERS,
-//					type: "Tool",
-//				},
-//				{
-//					type: "QuestComplete",
-//					questId: "5bc47dbf86f7741ee74e93b9",
-//				},
-//			]
-//		},
-//	},
+	//	{
+	//		id: ItemTpl.AMMO_366TKM_APM,
+	//		adjust: (craft: IHideoutProduction) => {
+	//			craft.requirements = [
+	//				{
+	//					areaType: 10,
+	//					requiredLevel: 2,
+	//					type: "Area",
+	//				},
+	//				{
+	//					templateId: ItemTpl.AMMO_9X39_SPP,
+	//					count: 100,
+	//					isFunctional: false,
+	//					isEncoded: false,
+	//					type: "Item",
+	//				},
+	//				{
+	//					templateId: ItemTpl.AMMO_762X39_HP,
+	//					count: 100,
+	//					isFunctional: false,
+	//					isEncoded: false,
+	//					type: "Item",
+	//				},
+	//				{
+	//					templateId: ItemTpl.BARTER_PLIERS,
+	//					type: "Tool",
+	//				},
+	//				{
+	//					type: "QuestComplete",
+	//					questId: "5bc47dbf86f7741ee74e93b9",
+	//				},
+	//			]
+	//		},
+	//	},
 	{
 		id: ItemTpl.BARTER_OFZ_30X165MM_SHELL,
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
 		},
@@ -662,7 +662,7 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
 		},
@@ -672,7 +672,7 @@ export const craftingAdjustments = [
 		adjust: (craft: IHideoutProduction) => {
 			for (const requirement of craft.requirements) {
 				if (requirement.count) {
-					requirement.count = 1
+					requirement.count = 1;
 				}
 			}
 		},
@@ -680,19 +680,19 @@ export const craftingAdjustments = [
 	{
 		id: ItemTpl.AMMO_12G_PIRANHA,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 150
+			craft.count = 150;
 		},
 	},
 	{
 		id: ItemTpl.AMMO_545X39_BP,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 180
+			craft.count = 180;
 		},
 	},
 	{
 		id: ItemTpl.AMMO_556X45_M855A1,
 		adjust: (craft: IHideoutProduction) => {
-			craft.count = 180
+			craft.count = 180;
 		},
 	},
-]
+];

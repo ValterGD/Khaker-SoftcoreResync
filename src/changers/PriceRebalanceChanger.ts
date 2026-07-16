@@ -1,42 +1,42 @@
-import { DependencyContainer } from "tsyringe"
-import { DatabaseServer } from "@spt/servers/DatabaseServer"
-import { PriceRebalance } from "../types"
-import { IDatabaseTables } from "@spt/models/spt/server/IDatabaseTables"
-import { PrefixLogger } from "../util/PrefixLogger"
-import { ItemTpl } from "@spt/models/enums/ItemTpl"
-import { HandbookHelper } from "@spt/helpers/HandbookHelper"
+import { HandbookHelper } from "@spt/helpers/HandbookHelper";
+import { ItemTpl } from "@spt/models/enums/ItemTpl";
+import { IDatabaseTables } from "@spt/models/spt/server/IDatabaseTables";
+import { DatabaseServer } from "@spt/servers/DatabaseServer";
+import { DependencyContainer } from "tsyringe";
+import { PriceRebalance } from "../types";
+import { PrefixLogger } from "../util/PrefixLogger";
 
 export class PriceRebalanceChanger {
-	private logger: PrefixLogger
-	private tables: IDatabaseTables
-	private handbookHelper: HandbookHelper
+	private logger: PrefixLogger;
+	private tables: IDatabaseTables;
+	private handbookHelper: HandbookHelper;
 
 	constructor(container: DependencyContainer) {
-		this.logger = PrefixLogger.getInstance()
-		const databaseServer = container.resolve<DatabaseServer>("DatabaseServer")
-		this.tables = databaseServer.getTables()
-		this.handbookHelper = container.resolve<HandbookHelper>("HandbookHelper")
+		this.logger = PrefixLogger.getInstance();
+		const databaseServer = container.resolve<DatabaseServer>("DatabaseServer");
+		this.tables = databaseServer.getTables();
+		this.handbookHelper = container.resolve<HandbookHelper>("HandbookHelper");
 	}
 
 	public apply(config: PriceRebalance) {
 		if (!config.enabled) {
-			return
+			return;
 		}
 
 		try {
 			if (config.itemFixes) {
-				this.doItemFixes()
+				this.doItemFixes();
 			}
 		} catch (error) {
-			this.logger.warning("PriceRebalance: doItemFixes markedKeys failed gracefully. Send bug report. Continue safely.")
-			console.warn(error)
+			this.logger.warning("PriceRebalance: doItemFixes markedKeys failed gracefully. Send bug report. Continue safely.");
+			console.warn(error);
 		}
 
 		try {
-			this.doPriceRebalance()
+			this.doPriceRebalance();
 		} catch (error) {
-			this.logger.warning("PacifistFleaMarket: doPriceRebalance markedKeys failed gracefully. Send bug report. Continue safely.")
-			console.warn(error)
+			this.logger.warning("PacifistFleaMarket: doPriceRebalance markedKeys failed gracefully. Send bug report. Continue safely.");
+			console.warn(error);
 		}
 	}
 
@@ -51,26 +51,26 @@ export class PriceRebalanceChanger {
 			[ItemTpl.INFO_INTELLIGENCE_FOLDER]: 588000,
 			[ItemTpl.INFO_MILITARY_FLASH_DRIVE]: 224400,
 			"67449b6c89d5e1ddc603f504": 32524 * 20, // Skier contraband case key
-		}
+		};
 
 		for (const [itemTpl, price] of Object.entries(itemsToFix)) {
-			const item = this.tables.templates!.handbook.Items.find((item) => item.Id === itemTpl)
+			const item = this.tables.templates!.handbook.Items.find((item) => item.Id === itemTpl);
 			if (!item) {
-				this.logger.error(`Item ${itemTpl} not found in handbook`)
-				return
+				this.logger.error(`Item ${itemTpl} not found in handbook`);
+				return;
 			}
-			item.Price = price
+			item.Price = price;
 		}
 
-		this.handbookHelper.hydrateLookup()
+		this.handbookHelper.hydrateLookup();
 	}
 
 	private doPriceRebalance() {
-		const handbookItems = this.tables.templates!.handbook.Items
-		const fleaPrices = this.tables.templates!.prices
+		const handbookItems = this.tables.templates!.handbook.Items;
+		const fleaPrices = this.tables.templates!.prices;
 
 		for (const item of handbookItems) {
-			fleaPrices[item.Id] = item.Price
+			fleaPrices[item.Id] = item.Price;
 		}
 	}
 }

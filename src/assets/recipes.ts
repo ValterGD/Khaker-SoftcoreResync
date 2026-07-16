@@ -1,4 +1,4 @@
-import { IHideoutProduction } from "@spt/models/eft/hideout/IHideoutProduction"
+import { IHideoutProduction } from "@spt/models/eft/hideout/IHideoutProduction";
 
 export const alpha: IHideoutProduction = {
 	_id: "63da4dbee8fa73e22500001a",
@@ -39,7 +39,7 @@ export const alpha: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const beta: IHideoutProduction = {
 	_id: "63da4dbee8fa73e22500001b",
 	areaType: 10,
@@ -79,7 +79,7 @@ export const beta: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const epsilon = {
 	_id: "63da4dbee8fa73e22500001c",
 
@@ -126,7 +126,7 @@ export const epsilon = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const gamma: IHideoutProduction = {
 	_id: "63da4dbee8fa73e22500001d",
 	areaType: 10,
@@ -179,9 +179,9 @@ export const gamma: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 
-export const containerRecipes: IHideoutProduction[] = [alpha, beta, epsilon, gamma]
+export const containerRecipes: IHideoutProduction[] = [alpha, beta, epsilon, gamma];
 
 export const Ophthalmoscope: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000001",
@@ -228,7 +228,7 @@ export const Ophthalmoscope: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const Zagustin: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000002",
 
@@ -263,7 +263,7 @@ export const Zagustin: IHideoutProduction = {
 	count: 3,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const Obdolbos: IHideoutProduction = {
 	// Did you always want to run your own meth lab in Tarkov? Now you can.
 	_id: "63da4dbee8fa73e225000003",
@@ -327,7 +327,7 @@ export const Obdolbos: IHideoutProduction = {
 	count: 8,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const CALOK: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000004",
 
@@ -356,7 +356,7 @@ export const CALOK: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const Adrenaline: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000005",
 
@@ -385,7 +385,7 @@ export const Adrenaline: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const ThreebTG: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000006",
 
@@ -420,7 +420,7 @@ export const ThreebTG: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const AHF1: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000007",
 
@@ -449,7 +449,7 @@ export const AHF1: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const OLOLO: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000008",
 
@@ -510,7 +510,7 @@ export const OLOLO: IHideoutProduction = {
 	count: 3,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const L1: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000009",
 
@@ -539,7 +539,7 @@ export const L1: IHideoutProduction = {
 	count: 1,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const P22: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000010",
 
@@ -574,7 +574,7 @@ export const P22: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const Trimadol: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000011",
 
@@ -603,7 +603,7 @@ export const Trimadol: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const Meldonin: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000012",
 
@@ -632,7 +632,7 @@ export const Meldonin: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const PNB: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000013",
 
@@ -667,7 +667,7 @@ export const PNB: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const Perfotran: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000014",
 
@@ -702,7 +702,7 @@ export const Perfotran: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const SJ9: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000015",
 
@@ -737,7 +737,7 @@ export const SJ9: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 export const SJ12: IHideoutProduction = {
 	_id: "63da4dbee8fa73e225000016",
 	areaType: 7,
@@ -771,7 +771,7 @@ export const SJ12: IHideoutProduction = {
 	count: 2,
 	productionLimitCount: 0,
 	isCodeProduction: false,
-}
+};
 
 export const additionalCraftingRecipes: IHideoutProduction[] = [
 	ThreebTG,
@@ -786,4 +786,4 @@ export const additionalCraftingRecipes: IHideoutProduction[] = [
 	Perfotran,
 	Trimadol,
 	Meldonin,
-]
+];

@@ -1,7 +1,7 @@
-import * as fs from "node:fs"
-import * as json5 from "json5"
-import { join } from "node:path"
-import type { Configuration } from "../types"
+import * as fs from "node:fs";
+import { join } from "node:path";
+import * as json5 from "json5";
+import type { Configuration } from "../types";
 
 /**
  * ConfigServer Class
@@ -10,10 +10,10 @@ import type { Configuration } from "../types"
  * It provides functionality to load a configuration file, which is specified in JSON5 format.
  */
 export class ConfigServer {
-	private relativeConfigPath: string
-	private configPath: string
-	private config: Configuration | null = null
-	private isLoaded = false
+	private relativeConfigPath: string;
+	private configPath: string;
+	private config: Configuration | null = null;
+	private isLoaded = false;
 
 	/**
 	 * Constructs a new ConfigServer instance.
@@ -22,8 +22,8 @@ export class ConfigServer {
 	 * @param {string} relativeConfigPath - The relative path to the configuration file.
 	 */
 	constructor(relativeConfigPath = "../../config/config.json5") {
-		this.relativeConfigPath = relativeConfigPath
-		this.configPath = this.buildConfigPath()
+		this.relativeConfigPath = relativeConfigPath;
+		this.configPath = this.buildConfigPath();
 	}
 
 	/**
@@ -32,7 +32,7 @@ export class ConfigServer {
 	 * @returns {string} - The absolute path to the configuration file.
 	 */
 	private buildConfigPath(): string {
-		return join(__dirname, this.relativeConfigPath)
+		return join(__dirname, this.relativeConfigPath);
 	}
 
 	/**
@@ -43,15 +43,15 @@ export class ConfigServer {
 	 */
 	public loadConfig(): this {
 		try {
-			const configFileContent = fs.readFileSync(this.configPath, "utf-8")
-			this.config = json5.parse(configFileContent) as Configuration
-			this.isLoaded = true
+			const configFileContent = fs.readFileSync(this.configPath, "utf-8");
+			this.config = json5.parse(configFileContent) as Configuration;
+			this.isLoaded = true;
 		} catch (error) {
-			this.config = null
-			this.isLoaded = false
-			throw new Error("CONFIG_LOAD_ERROR - Could not load configuration")
+			this.config = null;
+			this.isLoaded = false;
+			throw new Error("CONFIG_LOAD_ERROR - Could not load configuration");
 		}
-		return this
+		return this;
 	}
 
 	/**
@@ -61,9 +61,9 @@ export class ConfigServer {
 	 */
 	public getConfig(): Configuration | null {
 		if (!this.isLoaded) {
-			throw new Error("CONFIG_NOT_LOADED - Configuration not loaded")
+			throw new Error("CONFIG_NOT_LOADED - Configuration not loaded");
 		}
 
-		return this.config
+		return this.config;
 	}
 }

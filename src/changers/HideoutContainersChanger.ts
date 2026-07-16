@@ -74,7 +74,12 @@ export class HideoutContainersChanger {
 			return
 		}
 		const mergeFilters = [...new Set([...docsFilter, ...siccFilter, ItemTpl.CONTAINER_KEY_TOOL])]
-		this.items[ItemTpl.CONTAINER_SICC]._props.Grids[0]._props.filters[0].Filter = mergeFilters
+		const siccGrids = this.items?.[ItemTpl.CONTAINER_SICC]?._props.Grids?.[0]?._props?.filters?.[0]
+		if (!siccGrids) {
+			this.logger.warning("HideoutContainers: doSiccCaseBuff: SICC grid filters not found")
+			return
+		}
+		siccGrids.Filter = mergeFilters
 		// this.items[ItemTpl.CONTAINER_SICC]._props.Grids[0]._props.filters[0].Filter.forEach((x) => {
 		// 	console.log(this.tables.locales?.global.en[`${x} Name`])
 		// })

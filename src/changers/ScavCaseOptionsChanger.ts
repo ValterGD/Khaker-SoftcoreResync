@@ -77,19 +77,23 @@ export class ScavCaseOptionsChanger {
 		// Set of all buyable items
 		const buyableitems = new Set()
 		const traderlist = this.tables.traders
+		if (!traderlist) {
+			this.logger.warning("ScavCaseOptionsChanger: doBetterRewards: traders table not found")
+			return
+		}
 		const items = this.tables.templates!.items
 		const handbook = this.tables.templates!.handbook
 
-		for (const [_, trader] of Object.entries(traderlist)) {
-			if (_ === Traders.LIGHTHOUSEKEEPER) {
+		for (const [traderId, trader] of Object.entries(traderlist)) {
+			if (traderId === Traders.LIGHTHOUSEKEEPER) {
 				continue
 			}
-			const items = trader.assort?.items
-			if (!items) {
-				this.logger.warning(`ScavCaseOptionsChanger: doBetterRewards: trader.assort.items for trader ${_} not found`)
+			const assortItems = trader.assort?.items
+			if (!assortItems) {
+				this.logger.warning(`ScavCaseOptionsChanger: doBetterRewards: trader.assort.items for trader ${traderId} not found`)
 				return
 			}
-			items.filter((x) => this.tables.templates?.items[x._tpl]?._parent !== "65649eb40bf0ed77b8044453").map((x) => buyableitems.add(x._tpl)) // ignore armor incerts
+			assortItems.filter((x) => this.tables.templates?.items[x._tpl]?._parent !== "65649eb40bf0ed77b8044453").map((x) => buyableitems.add(x._tpl)) // ignore armor incerts
 		}
 		// Shitlist generator for scav case rewards. Filters A LOT of crap out, but very conservatevely. Blacklist included in ./docs folder check it out.
 		// Always includes items in carefully curated whitelist. Always includes unbuyable and/or cheap items not included in whitelist (such as anodized red gear, but also some crap like scav only hats). Always includes items worth > 10000. Filters everything else out. Spent a lot of time thinking about this, really proud of myself. In the end, just makes sure you almost always get something of valuable or usable.
@@ -117,14 +121,19 @@ export class ScavCaseOptionsChanger {
 				if (item._parent === "543be5cb4bdc2deb348b4568") {
 					try {
 						// Ammo boxes price patch/fix, their data in handbook is always 1k, this makes them valued as ammo*count they contain.
-						const count = item._props?.StackSlots[0]?._max_count
-						const ammo = item._props?.StackSlots[0]?._props?.filters[0].Filter[0]
+						const count = item._props?.StackSlots?.[0]?._max_count
+						const ammo = item._props?.StackSlots?.[0]?._props?.filters[0].Filter[0]
+						if (count === undefined || !ammo) {
+							continue
+						}
 
 						const value = Math.round(this.handbookHelper.getTemplatePrice(ammo) * count)
 						handbookPrice = value
 
 						const ammoboxHandbook = handbook.Items.find((x) => x.Id === item._id)
-						ammoboxHandbook.Price = value
+						if (ammoboxHandbook) {
+							ammoboxHandbook.Price = value
+						}
 						// console.log(`${item._id}, // ${this.tables.locales?.global.en[`${item._id} Name`]}: ${handbook.Items.find((x) => x.Id == item._id)!.Price}`)
 					} catch (error) {
 						this.logger.warning(

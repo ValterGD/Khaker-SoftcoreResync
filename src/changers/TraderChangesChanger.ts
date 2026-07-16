@@ -105,7 +105,7 @@ export class TraderChangesChanger {
 	}
 
 	private doBetterSalesToTraders() {
-		const buyPriceAdjustment = {
+		const buyPriceAdjustment: Record<string, number> = {
 			[Traders.PEACEKEEPER]: 7,
 			[Traders.SKIER]: 6,
 			[Traders.PRAPOR]: 5,
@@ -115,12 +115,16 @@ export class TraderChangesChanger {
 			[Traders.THERAPIST]: 1,
 		}
 
-		for (const [trader, traderID] of Object.entries(this.stacticTraderList)) {
+		for (const traderID of Object.values(this.stacticTraderList) as string[]) {
 			let buyPriceCoef = 35
-			if (!Object.keys(buyPriceAdjustment).includes(traderID)) {
+			if (!(traderID in buyPriceAdjustment)) {
 				continue
 			}
-			for (const loyaltyLevel of this.tables.traders![traderID].base.loyaltyLevels) {
+			const trader = this.tables.traders?.[traderID]
+			if (!trader) {
+				continue
+			}
+			for (const loyaltyLevel of trader.base.loyaltyLevels) {
 				loyaltyLevel.buy_price_coef = buyPriceCoef
 				loyaltyLevel.buy_price_coef += buyPriceAdjustment[traderID]
 				buyPriceCoef -= 5
@@ -154,22 +158,6 @@ export class TraderChangesChanger {
 		if (!items) {
 			this.logger.warning("PacifistFleaMarket: enableWhitelist: items table not found")
 			return
-		}
-
-		// biome-ignore lint/correctness/noConstantCondition: <explanation>
-		if (false) {
-			// Pure base classes generator, excludes Nodes, Nodes break Fence and possibly other instances
-			let iii = []
-			for (const item in items) {
-				if (items![item]._type === "Item") {
-					iii.push(items[item]._parent)
-				}
-				if (items[item]._parent === "5448f3ac4bdc2dce718b4569" && !items[item]._props.QuestItem) {
-					// console.log(`"${item}", // ${items[item]._name}`) // MedicalSupplies in itemTypeLimits OR preventDuplicateOffersOfCategory break Fence, GG
-				}
-			}
-			iii = new Set(iii)
-			iii.forEach((x) => console.log(`"${x}", // ${items[x]._name}`))
 		}
 
 		const questItemIDs = Object.values(items)
@@ -352,8 +340,8 @@ export class TraderChangesChanger {
 	}
 
 	private doBiggerLimits(multiplier: number) {
-		for (const traderID of Object.values(this.stacticTraderList)) {
-			const traderItems = this.tables.traders![traderID].assort.items
+		for (const traderID of Object.values(this.stacticTraderList) as string[]) {
+			const traderItems = this.tables.traders?.[traderID]?.assort?.items
 			if (!traderItems) {
 				this.logger.warning(`TraderChangesChanger: doBiggerLimits: traderItems for trader ${traderID} not found, skipping`)
 				continue

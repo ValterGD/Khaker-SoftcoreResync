@@ -80,25 +80,8 @@ export class BarterEconomyChanger {
 
 	private doBarterEconomy() {
 		const locale = this.tables.locales?.global.en // debug
-
-		if (false) {
-			// debug
-			const set = new Set()
-
-			const items = this.tables.templates!.items
-			for (const item in items) {
-				set.add(items[item]._parent)
-				// console.log(handbookCategories[handbookCategorie].Id)
-				// console.log(`"${handbookCategories[handbookCategorie].Id}", // ${locale![handbookCategories[handbookCategorie].Id]}`)
-			}
-			for (const item of set) {
-				// console.log(handbookCategories[handbookCategorie].Id)
-				console.log(`"${item}", // ${items[item]?._name}`)
-			}
-			
-		}
-		
-		const barterBlacklist = actualBaseClasses.filter(baseClass => !fleaBarterRequestWhitelist.includes(baseClass))
+		const barterRequestWhitelist = fleaBarterRequestWhitelist as string[]
+		const barterBlacklist = actualBaseClasses.filter((baseClass) => !barterRequestWhitelist.includes(baseClass))
 		this.ragfairConfig.dynamic.barter.itemTypeBlacklist = barterBlacklist
 		this.ragfairConfig.dynamic.barter.minRoubleCostToBecomeBarter = 100
 

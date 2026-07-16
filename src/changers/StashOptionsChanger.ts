@@ -126,7 +126,12 @@ export class StashOptionsChanger {
 	}
 
 	private doLessCurrencyForConstruction() {
-		const hideoutStashStages = this.tables.hideout.areas.find((area) => area.type === HideoutAreas.STASH).stages
+		const stashArea = this.tables.hideout?.areas.find((area) => area.type === HideoutAreas.STASH)
+		const hideoutStashStages = stashArea?.stages
+		if (!hideoutStashStages) {
+			this.logger.warning("HideoutOptions: doLessCurrencyForConstruction: stash stages not found")
+			return
+		}
 
 		for (const [_, stage] of Object.entries(hideoutStashStages)) {
 			const currencyRequirements = stage.requirements.filter((req) => req.templateId === Money.ROUBLES || req.templateId === Money.EUROS)
@@ -139,7 +144,12 @@ export class StashOptionsChanger {
 	}
 
 	private doEasierLoyalty() {
-		const hideoutStashStages = this.tables.hideout.areas.find((area) => area.type === HideoutAreas.STASH).stages
+		const stashArea = this.tables.hideout?.areas.find((area) => area.type === HideoutAreas.STASH)
+		const hideoutStashStages = stashArea?.stages
+		if (!hideoutStashStages) {
+			this.logger.warning("HideoutOptions: doEasierLoyalty: stash stages not found")
+			return
+		}
 
 		for (const [_, stage] of Object.entries(hideoutStashStages)) {
 			const loyaltylevels = stage.requirements.filter((req) => req.loyaltyLevel !== undefined)

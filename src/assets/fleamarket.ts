@@ -271,7 +271,10 @@ export const fleaBarterRequestWhitelist = [
 	// BaseClasses.CHARGING_HANDLE,
 	// BaseClasses.COMB_MUZZLE_DEVICE,
 	// BaseClasses.HIDEOUT_AREA_CONTAINER,
-	// "6759673c76e93d8eb20b2080", // Flyer
+	"66abb0743f4d8b145b1612c1", // Multitools (0.16) - treat like tools for barter requests
+	// "65ddcc7aef36f6413d0829b9", // MarkOfUnknown - keep blacklisted
+	// "6672e40ebb23210ae87d39eb", // PlantingKits - keep blacklisted
+	// "6759673c76e93d8eb20b2080", // Flyer - keep blacklisted
 ]
 
 export const requestWhitelist = {
@@ -420,6 +423,7 @@ export const pacifistFenceItemBaseWhitelist = [
 	BaseClasses.MEDICAL_SUPPLIES,
 	BaseClasses.FUEL,
 	BaseClasses.STIMULATOR,
+	"66abb0743f4d8b145b1612c1", // Multitools (0.16)
 ]
 
 export const BSGblacklist = [

@@ -1,14 +1,12 @@
 {
 	general: {
-		enabled: true, // Enable or disable the mod
-		debug: false, // Enable debugging mode currently does nothing
+		enabled: true, // Enable/disable the entire Softcore mod. When off, none of the options below are applied.
+		debug: false, // Enable/disable debug logging. Currently does nothing.
 	},
 	secureContainersOptions: {
-		// Master toggle for all secure containers options below. Inspired by Trap's Progressive Stash, redone from scratch. Disabled by default to not confuse existing profiles.
-		enabled: true, // Enable secure containers changes
+		enabled: true, // Enable/disable secure container changes (progressive crafts and bigger sizes). Inspired by Trap's Progressive Stash.
 		progressiveContainers: {
-			// Start your NEW profile with just a Waist Pouch 2x2 container, and work your way up all the way up to Gamma with insanely complex and expensive, but fun and fair custom container crafts.
-			enabled: true,
+			enabled: true, // Enable/disable progressive secure containers: new profiles start with a Waist Pouch and craft upgrades up to Gamma.
 			// Collector quest is startable just at level 10. No longer you need all other quests done, only items. BUT, don't think it's going to be easy, there is an additional end-game grind ending condition waiting for you. Should be much more fun then vanilla 'grind to level 55, duh'.
 			collectorQuestRedone: true,
 		},
@@ -16,11 +14,9 @@
 		biggerContainers: true,
 	},
 	hideoutOptions: {
-		// Master toggle for all hideout options below.
-		enabled: true,
+		enabled: true, // Enable/disable all Softcore hideout changes (stash, crafts, bitcoin, scav case, fuel, etc.).
 		stashOptions: {
-			// Master toggle for all stash options below. Inspired by Trap's Progressive Stash.
-			enabled: true,
+			enabled: true, // Enable/disable stash progression and stash-related hideout tweaks.
 			// Makes every new profile start with LVL1 stash
 			progressiveStash: true,
 			// Bigger stash option, from 28/38/48/68 to 50/100/150/200 lines.
@@ -31,62 +27,55 @@
 			easierLoyalty: true,
 		},
 		hideoutContainers: {
-			enabled: true,
+			enabled: true, // Enable/disable bigger hideout cases and the SICC case filter buff.
 			// Slightly buffs basic hideout containers: Medicine case 7x7 -> 10x10, Holodilnick 8x8 -> 10x10, Magazine case 7x7 -> 7x10, Item case 8x8 -> 10x10, Weapon case 5x10 -> 6x10, Keytool -> 5x5
 			biggerHideoutContainers: true,
 			// Huge QoL buff to SICC case to make it actually not shit and a direct upgrade to Docs. And while we are here, allow it to hold keytools. It's an end-game item you cannot easily get on flea market with all other Softcore changes, so who cares. Allowed item list: Physical bitcoin, GP coin, Veritas guitar pick, Keycard holder case, Info, Key, Map, Money, Chain with Prokill medallion, Gold skull ring, Dogtag BEAR, Dogtag USEC, Secure Flash drive, Key tool.
 			siccCaseBuff: true,
 		},
 		fasterBitcoinFarming: {
-			// Modifies base farming time and dramatically increases each GPU efficiency (from ~4% to 50%). It means that each additional GPU has a much greater impact on farming time and lvl3 bitcoin farm is very profitable and desirable. EG - Vanilla 1x GPU: 40h 17min, at 50x GPU: 13h 20min for 1 bitcoin. Default Softcore settings - 1x GPU: 20h 8min, 50x GPU: 0h 47min per bitcoin. Revert_Bitcoin_Price_To_v012 option sets Bitcoin price from 225k in 0.13 to 100k like in 0.12, this is intented way for balance.
-			enabled: true,
-			setBitcoinPriceTo100k: true,
-			baseBitcoinTimeMultiplier: 2.0,
-			gpuEfficiency: 0.5,
+			enabled: true, // Enable/disable faster bitcoin farming (shorter craft time and stronger GPU efficiency).
+			// Vanilla 1x GPU ~40h, Softcore default ~20h; each GPU helps much more. Pair with setBitcoinPriceTo100k for 0.12-style balance.
+			setBitcoinPriceTo100k: true, // Set Physical Bitcoin handbook price to 100k (0.12-style balance) instead of the higher modern price.
+			baseBitcoinTimeMultiplier: 2.0, // Divides bitcoin production time by this value (2.0 = twice as fast base craft time).
+			gpuEfficiency: 0.5, // GPU boost rate (vanilla ~0.04). Higher = each extra GPU reduces bitcoin time much more.
 		},
 		fasterCraftingTime: {
-			// Make all recipes except bitcoin, moonshine and purified water much faster.
-			enabled: true,
-			baseCraftingTimeMultiplier: 100,
+			enabled: true, // Enable/disable faster hideout crafting (most recipes; bitcoin/moonshine/water handled separately below).
+			baseCraftingTimeMultiplier: 100, // Divides production time for most hideout recipes by this value (bitcoin/moonshine/purified water excluded).
 			hideoutSkillExpFix: {
+				enabled: true, // Enable/disable Hideout Management exp fix for short crafts.
 				// Experimental experience per crafting time fix for Hideout Management skill.
-				enabled: true,
-				hideoutSkillExpMultiplier: 10,
+				hideoutSkillExpMultiplier: 10, // Divides hoursForSkillCrafting by this value so Hideout Management gains exp faster with short crafts.
 			},
 			fasterMoonshineProduction: {
-				// Faster Moonshine production.
-				enabled: true,
-				baseCraftingTimeMultiplier: 10,
+				enabled: true, // Enable/disable faster moonshine production.
+				baseCraftingTimeMultiplier: 10, // Divides moonshine production time by this value.
 			},
 			fasterPurifiedWaterProduction: {
-				// Faster Purified water production.
-				enabled: true,
-				baseCraftingTimeMultiplier: 10,
+				enabled: true, // Enable/disable faster purified water production.
+				baseCraftingTimeMultiplier: 10, // Divides purified water production time by this value.
 			},
 			fasterCultistCircle: {
-				enabled: true,
-				baseCraftingTimeMultiplier: 10,
+				enabled: true, // Enable/disable faster Cultist Circle reward timers.
+				baseCraftingTimeMultiplier: 10, // Divides Cultist Circle reward wait times by this value.
 			},
 		},
 		fasterHideoutConstruction: {
-			// Make construction of the hideout stations much faster.
-			enabled: true,
-			hideoutConstructionTimeMultiplier: 100,
+			enabled: true, // Enable/disable faster hideout station construction.
+			hideoutConstructionTimeMultiplier: 100, // Divides hideout station construction times by this value.
 		},
 		fuelConsumption: {
-			// To balance all the features above, fuel consumtion is increased. Now you will actually have to think about fuel economy. A little, but still.
-			enabled: true,
-			fuelConsumptionMultiplier: 10,
+			enabled: true, // Enable/disable higher hideout fuel consumption (balance for faster crafts/construction).
+			fuelConsumptionMultiplier: 10, // Multiplies hideout fuel consumption by this value (10 = 10x more fuel used).
 		},
 		scavCaseOptions: {
-			// Master toggle for all scavcase features below.
-			enabled: true,
+			enabled: true, // Enable/disable Softcore scav case changes (better rewards, speed, and rebalance).
 			// Recommendation: always enable. Think of it as SPT patch/fix for scavcase reward pool. Conservatively filters out a ton of the crap/useless items (eg <5k worth weapon-specific mods, ironsights, gas blocks, thread adapters, magazines, mounts etc) and OP/boss/developer/broken/quest/etc items from scav reward list. Makes sure you always get something of value and/or usable. Very safe to use, even if you don't want other features. This should also filter those items out from Fence.
 			betterRewards: true,
 			fasterScavcase: {
-				// Faster scavcase launches, speed multiplier is below. x10 feels just right.
-				enabled: true,
-				speedMultiplier: 10,
+				enabled: true, // Enable/disable faster scav case production.
+				speedMultiplier: 10, // Divides scav case production duration by this value.
 			},
 			// MAJOR rebalance of scav case rewards, FEELS great for single player experience. Changes all cash launches to alcohol for lore-friendly experience (Pevko -> Vodka -> Whiskey -> Moonshine -> Intel). Completely alters internal rewards tiers (common: under 20,000, rare: 20,000 to 60,000, superrare: 60,000 to 1,200,000), makes every launch tier valuable, fair and TARGETABLE for different item tiers. Pevko is very fast, gives 2 to 3 common items. Vodka gives 3 to 4 common items, with a chance to give 1 rare item. Whiskey gives 4 to 5 common items, and 1 to 2 rare items. Moonshine is fun for gambling, gives 2 to 3 commons, 0 to 3 rares, 1 to 2 superrare items. Intelligence folder is the most consistent, 2 to 3 commons, 3 to 5 rares and 0 to 1 superrares.
 			rebalance: true,
@@ -95,60 +84,52 @@
 		allowGymTrainingWithMusclePain: true,
 	},
 	economyOptions: {
-		// Master toggle for all economy options below
-		enabled: true,
+		enabled: true, // Enable/disable Softcore economy and flea changes (prices, pacifist flea, barters, etc.).
 		// Completely disable flea market for true HARDCORE experience. Still allows you to use the interface and see trader offers. Overwrites all other flea changes below.
-		disableFleaMarketCompletely: false,
+		disableFleaMarketCompletely: false, // HARDCORE: fully disables flea purchasing while keeping the flea UI/trader offers visible.
 		priceRebalance: {
-			// CORE feature of this mod. Completly removes SPT flea prices snapshot from LIVE, and matches them to internal handbook/traders prices. Everything else is balanced around this. NOT recommended to disable.
-			enabled: true,
+			enabled: true, // Enable/disable flea price rebalance to handbook/trader prices.
 			// Fix for importantt items like intel folder and military flash drive
 			itemFixes: true,
 		},
 		pacifistFleaMarket: {
-			// CORE feature of this mod. Only meds, barter items, food and info items can be bought on flea market. Uses hardcoded fleaWhitelist array as filter. NOT recommended to disable.
-			enabled: true,
-			// Small list of items used in crafts and trader barters is available on flea. Uses hardcoded itemWhitelist array.
+			enabled: true, // Enable/disable pacifist flea: only meds, barter, food, and info categories (plus small exception lists below).
 			whitelist: {
-				enabled: true,
-				priceMultiplier: 2,
+				enabled: true, // Enable/disable the small extra flea whitelist (craft/trader items like knives and PM(t)).
+				priceMultiplier: 2, // Multiplies handbook/flea prices for whitelisted exception items (knives, PM(t), etc.).
 			},
 			questKeys: {
-				// Random-only QUEST keys are available on flea. Uses hardcoded questKeys array.
-				enabled: true,
-				priceMultiplier: 2,
+				enabled: true, // Enable/disable quest keys being available on the flea.
+				priceMultiplier: 2, // Multiplies prices for quest keys listed for flea.
 			},
 			markedKeys: {
-				// Marked keys are available on flea market.
-				enabled: true,
-				priceMultiplier: 2,
+				enabled: true, // Enable/disable marked keys being available on the flea.
+				priceMultiplier: 2, // Multiplies prices for marked keys listed for flea.
 			},
 		},
 		barterEconomy: {
-			// CORE feature of this mod. Only allows to buy items on flea using other random FiR or crafted items. Uses hardcoded fleaBarterBlacklist array as filter for allowed items (meds, barter items, food and info items are enabled, exceptions are stimulants and fuel). NOT recommended to disable.
-			enabled: true,
+			enabled: true, // Enable/disable barter-only flea economy (buy with FiR/crafted items instead of mostly cash).
 			// Allow small, random percentage of listings to be buyable for cash. 0 is true barter-only ecomnomy (except the cheapest items like AA battery, but this is a SPT-AKI limitation), I'd say this is a preferred way to play with this mod, but it might be a little too hard sometimes. 5% seems like a fine number that makes life just a little bit easier to avoid item deadlocks. Recommendation: 0 to 15.
 			cashOffersPercentage: 0,
 			// ± percent of price variance between item listing and it's barter value. Bigger number - more wild and varied random trades, eg you can see a Defiblirator (that has 224k value) offered for a Lion (162k value) or a Tank Battery (330k value). This CORE feature makes the whole mod tick, that what makes it fun, random and engaging and stimulates hustling in a war broken society. You can get lucky, and get a great deal, or you might desperately need an item that is way overvalued but you only have the expensive item that it is asked for. Also more variance means it's easier to encounter an offer you have an item for and easier trades. Recomendation: 20-50
 			barterPriceVariance: 50,
 			offerItemCount: {
-				// Max 20 different offers of an item. Too low of a number breaks SPT server for some reason, with constant client errors on completed trades. More random trades variance anyway, this is fun.
-				min: 10,
-				max: 20,
+				// How many separate flea offers can exist for the same item template. Too low can break SPT trading; more offers = more barter variety.
+				min: 10, // Minimum offers generated per item template.
+				max: 20, // Maximum offers generated per item template.
 			},
 			nonStackableCount: {
-				// Max 2 items availiable per individual offer. Feels nice. Loot more stuff, it might come in handy.
-				min: 1,
-				max: 2,
+				// How many non-stackable item units can appear in a single offer.
+				min: 1, // Minimum items per individual offer.
+				max: 2, // Maximum items per individual offer.
 			},
 			// Limits maximum number of items asked for barter. Default is 2 for 1 barters max.
 			itemCountMax: 2,
 		},
 		otherFleaMarketChanges: {
-			// Master Toggle for all other flea market changes below.
-			enabled: true,
+			enabled: true, // Enable/disable extra flea tweaks (open level, price mult, pristine offers, FIR barters, selling).
 			// NOT RECOMMENDED TO CHANGE, use TraderChanges options below. If option is CHANGED below, it will ALLOW selling on flea market (default is NO SELLING ON FLEA). Will allow you to sell weapons and other blocked by Softcore items like in Vanilla. Not playtested and balanced around this, not recommended to enable.
-			sellingOnFlea: false,
+			sellingOnFlea: false, // Not recommended to enable. Allows selling Softcore-blocked items on flea like vanilla.
 			// PMC level flea market opens at.
 			fleaMarketOpenAtLevel: 5,
 			// Slightly increase flea market prices to stimulate looting and crafting, instead of buying everything on flea. With barter economy and variance enabled you still get a lot of great trades lower then actual item value. Hustle!
@@ -156,64 +137,58 @@
 			// Only pristine condition items are offered on flea.
 			fleaPristineItems: true,
 			// Be a man, don't change this. This is borderline cheating option for infinite money because of variance changes.
-			onlyFoundInRaidItemsAllowedForBarters: true,
+			onlyFoundInRaidItemsAllowedForBarters: true, // Caution: disabling this can break Softcore barter balance (easy money).
 		},
 	},
 	traderChanges: {
-		// Master toggle for all trader changes below
-		enabled: true,
+		enabled: true, // Enable/disable Softcore trader changes (sales, categories, Fence, cases, limits, Skier euros).
 		// Adjusts trader evaluations for selling items (from Prapor 50%, Therapist 63%, Ragman 62%, Jaeger 60%, Mechanic 56%, Peacekeeper 45%, Skier 49% --> Prapor 60%, Therapist 64%, Ragman 63%, Jaeger 62%, Mechanic 61%, Peacekeeper 58%, Skier 59% at loyalty level 1). Also every loyalty level will give 5% better selling evaluation so e.g. at LL4 Propor will buy items for 75% of their value.
 		betterSalesToTraders: true,
 		// Nerfs Therapist buying categories (instead of all barter items, she buys only meds and household goods, good for trader diversity), allows Ragman to buy valuables and Skier to buy info items.
 		alternativeCategories: true,
 		pacifistFence: {
-			// To go algong with the theme of this mod, Fence also sells only pacifist items. His prices are dependant on scav karma, so at 6 karma he will sell items almost at the same price Therapist buys them from you.
-			enabled: true,
-			numberOfFenceOffers: 30,
+			enabled: true, // Enable/disable pacifist Fence (non-combat stock only; prices scale with scav karma).
+			numberOfFenceOffers: 30, // Assort size / per-type offer limit for Fence's pacifist stock (discount assort uses 2x this).
 		},
 		// Rebalances costs of hideout cases to fair and resonable prices and barters. Also changes LEDX dogtag barter
 		reasonablyPricedCases: true,
 		// EXPERIMENTAL option, makes Skier use Euros for all trades, and quest rewards, mostly just for fun and diversity. Adjusts assorts and loyalty levels accordingly. Turned off by default, because needs adjusting existing profiles salesSum (you can do it manually, find TradersInfo in your %profileID%.json, and in 58330581ace78e27b8b10cee key divide salesSum by 115 without leaving the remainder), unless you start a profile with this enabled.
-		skierUsesEuros: true,
+		skierUsesEuros: true, // Experimental: Skier trades/rewards in euros. May need profile salesSum fix on existing characters. // Experimental: Skier trades/rewards in euros. May need profile salesSum fix on existing characters.
 		biggerLimits: {
-			// Bigger limits for buying from traders
-			enabled: true,
-			multiplier: 2.0,
+			enabled: true, // Enable/disable higher trader buy limits.
+			multiplier: 2.0, // Multiplies trader buy limits by this value (2.0 = double the stock limit).
 		},
 	},
 	craftingChanges: {
-		// Master toggle for all crafting changes below.
-		enabled: true,
+		enabled: true, // Enable/disable Softcore crafting rebalance and extra recipes.
 		// Major rebalance of crafting recipes balanced around components rarities, usefullness, trader prices and plain "lore" logic. Some nerfs, but a lot of huge buffs. Main idea was to make most of the crafts usefull and/or profitable.
 		craftingRebalance: true,
 		// New custon lore-friendly and balanced crafting recipes added for 3-b-TG, Adrenaline, L1, AHF1, CALOK, Ophthalmoscope, Zagustin, Obdolbos, OLOLO.
 		additionalCraftingRecipes: true,
 	},
 	insuranceChanges: {
-		// Redo insurance. Make the two traders serve different purposes. Prapor in "reliable" with 80% chance, costs 25% of item value. Therapist has 60% chance, but costs only 5%, eg usefull for fast return of cheap quest loadouts or plain gambling. Also buff insurance storage time to a whole month. Also buffs the chance to keep weapon attachments to 50%.
-		enabled: true,
+		enabled: true, // Enable/disable Softcore insurance rebalance (Prapor vs Therapist roles, storage time, attachment keep chance).
 		praporInsuranceChanges: {
-			enabled: true,
-			returnChance: 80,
+			enabled: true, // Enable/disable Softcore insurance settings for Prapor (reliable, more expensive).
+			returnChance: 80, // Percent chance insured items are returned by Prapor.
 			returnTime: {
-				min: 0,
-				max: 0,
+				min: 0, // Minimum hours before Prapor returns insured items (0 = immediate).
+				max: 0, // Maximum hours before Prapor returns insured items (0 = immediate).
 			},
-			insuranceCostPercentage: 25,
+			insuranceCostPercentage: 25, // Insurance price coefficient for Prapor (percent of item value).
 		},
 		therapistInsuranceChanges: {
-			enabled: true,
-			returnChance: 60,
+			enabled: true, // Enable/disable Softcore insurance settings for Therapist (cheaper, lower return chance).
+			returnChance: 60, // Percent chance insured items are returned by Therapist.
 			returnTime: {
-				min: 0,
-				max: 0,
+				min: 0, // Minimum hours before Therapist returns insured items (0 = immediate).
+				max: 0, // Maximum hours before Therapist returns insured items (0 = immediate).
 			},
-			insuranceCostPercentage: 5,
+			insuranceCostPercentage: 5, // Insurance price coefficient for Therapist (percent of item value).
 		},
 	},
 	otherTweaks: {
-		// Master toggle for all other options below.
-		enabled: true,
+		enabled: true, // Enable/disable miscellaneous Softcore QoL tweaks (skills, examine, stacks, quests, etc.).
 		// Buff Vitality, Sniper, Surgery, MagDrills, WeaponTreatnent skills leveling (x10).
 		skillExpBuffs: true,
 		// ZiD SP-81 26x75 signal pistol can be put in special slots and is not removed after death.
@@ -228,16 +203,15 @@
 		removeDiscardLimit: true,
 		// Reshala always has his Golden TT.
 		reshalaAlwaysHasGoldenTT: true,
-		// Bigger Ammo Stacks
 		biggerAmmoStacks: {
-			enabled: true,
-			stackMultiplier: 10,
+			enabled: true, // Enable/disable larger ammo stack sizes.
+			stackMultiplier: 10, // Multiplies ammo StackMaxSize by this value.
 			// Fix for the bosses spawning with a hidden container full of huge ammo stacks and being overweighted. This is a janky fix to divide ammo weght by stack multiplier.
 			botAmmoStackFix: true,
 		},
 		// Better start for quests (Crisis). 5 times lower requirments for Drip-Out quests.
 		questChanges: true,
-		// removeRaidItemLimits
+		// Removes in-raid item quantity restrictions (RestrictionsInRaid), so you can carry more of limited items into raid.
 		removeRaidItemLimits: true,
 		// Rubles stack to 1kk, Euro and Dollars to 100k, GP to 100.
 		biggerCurrencyStacks: true,

@@ -131,7 +131,6 @@ export interface BarterEconomy {
 	offerItemCount: { min: number; max: number }
 	nonStackableCount: { min: number; max: number }
 	itemCountMax: number
-	unbanBitcoinsForBarters: boolean
 }
 
 export interface OtherFleaMarketChanges {

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Softcore Config Editor</title>
+	<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+	<header class="top">
+		<div>
+			<h1>Softcore Config</h1>
+			<p id="configPath" class="path">Loading…</p>
+		</div>
+		<div class="actions">
+			<input id="search" type="search" placeholder="Filter options…" />
+			<button id="expandAll" type="button" class="secondary">Expand all</button>
+			<button id="collapseAll" type="button" class="secondary">Collapse all</button>
+			<button id="saveBtn" type="button" disabled>Save changes</button>
+		</div>
+	</header>
+
+	<div id="status" class="status" hidden></div>
+	<main id="sections"></main>
+
+	<script src="/labels.js"></script>
+	<script src="/tags.js"></script>
+	<script src="/app.js"></script>
+</body>
+</html>

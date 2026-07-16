@@ -11,8 +11,6 @@ import { ConfigServer } from "@spt/servers/ConfigServer"
 import { ConfigTypes } from "@spt/models/enums/ConfigTypes"
 import { IBotConfig } from "@spt/models/spt/config/IBotConfig"
 
-import { log } from "node:console"
-
 export class OtherTweaksChanger {
 	private logger: PrefixLogger
 	private tables: IDatabaseTables
@@ -184,6 +182,10 @@ export class OtherTweaksChanger {
 	}
 
 	doFasterExamineTime() {
+		if (!this.items) {
+			this.logger.warning("OtherTweaksChanger: doFasterExamineTime: items not found")
+			return
+		}
 		for (const item of Object.values(this.items)) {
 			if (item._props.ExamineTime) {
 				item._props.ExamineTime = 0.2
@@ -192,6 +194,10 @@ export class OtherTweaksChanger {
 	}
 
 	doRemoveBackpackRestrictions() {
+		if (!this.items) {
+			this.logger.warning("OtherTweaksChanger: doRemoveBackpackRestrictions: items not found")
+			return
+		}
 		for (const item of Object.values(this.items)) {
 			if (item._type !== ItemType.ITEM) {
 				continue
@@ -208,6 +214,10 @@ export class OtherTweaksChanger {
 	}
 
 	doRemoveDiscardLimit() {
+		if (!this.items) {
+			this.logger.warning("OtherTweaksChanger: doRemoveDiscardLimit: items not found")
+			return
+		}
 		for (const item of Object.values(this.items)) {
 			if (item._type === ItemType.ITEM) {
 				item._props.DiscardLimit = -1
@@ -222,6 +232,10 @@ export class OtherTweaksChanger {
 	}
 
 	doBiggerAmmoStacks(stackMultiplier: number, botAmmoStackFix: boolean) {
+		if (!this.items) {
+			this.logger.warning("OtherTweaksChanger: doBiggerAmmoStacks: items not found")
+			return
+		}
 		for (const item of Object.values(this.items)) {
 			if (item._parent === BaseClasses.AMMO && item._props.StackMaxSize) {
 				item._props.StackMaxSize *= stackMultiplier
@@ -238,8 +252,14 @@ export class OtherTweaksChanger {
 
 		for (const quest of Object.values(this.tables.templates!.quests)) {
 			if (quest.QuestName?.includes("Drip-Out")) {
-				quest.conditions.AvailableForFinish.find((x) => x.conditionType === "HandoverItem").value = 10
-				quest.conditions.AvailableForFinish.find((x) => x.conditionType === "CounterCreator").value = 20
+				const handover = quest.conditions.AvailableForFinish.find((x) => x.conditionType === "HandoverItem")
+				const counter = quest.conditions.AvailableForFinish.find((x) => x.conditionType === "CounterCreator")
+				if (handover) {
+					handover.value = 10
+				}
+				if (counter) {
+					counter.value = 20
+				}
 			}
 		}
 
@@ -247,8 +267,14 @@ export class OtherTweaksChanger {
 		circulate.conditions.AvailableForFinish[0].value = 50
 
 		const colleagues3 = this.tables.templates!.quests["5edac34d0bb72a50635c2bfa"]
-		colleagues3.conditions.AvailableForFinish.find((x) => x.id === "5f07025e27cec53d5d24fe25").onlyFoundInRaid = false
-		colleagues3.conditions.AvailableForFinish.find((x) => x.id === "5f04935cde3b9e0ecf03d864").onlyFoundInRaid = false
+		const labCardA = colleagues3.conditions.AvailableForFinish.find((x) => x.id === "5f07025e27cec53d5d24fe25")
+		const labCardB = colleagues3.conditions.AvailableForFinish.find((x) => x.id === "5f04935cde3b9e0ecf03d864")
+		if (labCardA) {
+			labCardA.onlyFoundInRaid = false
+		}
+		if (labCardB) {
+			labCardB.onlyFoundInRaid = false
+		}
 	}
 
 	doRemoveRaidItemLimits() {
@@ -279,12 +305,25 @@ export class OtherTweaksChanger {
 		}
 	}
 
-	pushToSpecialSlots(itemID) {
+	pushToSpecialSlots(itemID: string) {
 		const pockets = [ItemTpl.POCKETS_1X4_SPECIAL, ItemTpl.POCKETS_1X4_TUE]
 
+		if (!this.items) {
+			this.logger.warning("OtherTweaksChanger: pushToSpecialSlots: items not found")
+			return
+		}
+
 		for (const pocket of pockets) {
-			for (const slot of this.items[pocket]._props.Slots) {
-				const allowedItems = slot._props.filters[0].Filter
+			const slots = this.items[pocket]?._props.Slots
+			if (!slots) {
+				this.logger.warning(`OtherTweaksChanger: pushToSpecialSlots: slots for ${pocket} not found`)
+				continue
+			}
+			for (const slot of slots) {
+				const allowedItems = slot._props?.filters[0]?.Filter
+				if (!allowedItems) {
+					continue
+				}
 
 				if (!allowedItems.includes(itemID)) {
 					allowedItems.push(itemID)

@@ -93,4 +93,5 @@ export const itemBaseClasses = [
 	"64b69b0c8f3be32ed22682f8", // CultistAmulet
 	"65ddcc7aef36f6413d0829b9", // MarkOfUnknown
 	"6672e40ebb23210ae87d39eb", // PlantingKits
+	"6759673c76e93d8eb20b2080", // Flyer
 ]

@@ -2,5 +2,7 @@ node_modules/
 *.code-workspace
 dist/
 *.js
+!config-editor/public/*.js
 *.map
 types/
+.tools/
